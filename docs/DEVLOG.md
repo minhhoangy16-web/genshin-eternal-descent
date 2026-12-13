@@ -1,5 +1,19 @@
 # Development Log
 
+## 2026-12-13 — Claude: More natural leg motion for Aether
+
+- Minh found the leg motion stiff. Both versions of the run were reworked.
+- Procedural Aether (default view): each leg now has a thigh, a shin and a
+  boot. The foot stays planted while the body passes over it, then kicks up
+  behind and swings forward; the knee bends forward and the far leg is drawn a
+  shade darker. Step rate went from 14 to 18 so the feet slide less.
+- 3D model run (F7 → SPRITES, then F8): re-rendered with a planned foot path
+  and two-bone IK instead of hand-set joint angles. 10 frames at 28 fps
+  (was 8 at 12 fps, far too slow for the 360 px/s move speed), short flight
+  phase, toe stays on the floor during stance, heel lifts before push-off.
+- Icons and portraits stay as placeholders for now (Minh's call).
+- QA: 448 passed, 0 failed, no script errors.
+
 ## 2026-12-13 — Claude: Aether 3D rig, UI icons and portraits
 
 - Rigged the v4 Aether model directly in Blender with a script (24 bones including braid and cape), so the Mixamo step and its Adobe sign-in are no longer needed. Keyed an Idle and a Run cycle and rendered both in the five painted directions with a toon shader and outline: 80 frames in `assets/characters/aether/sheets_3d/`, same strip and JSON format as the painted strips, with per-frame hand anchors.

@@ -1,7 +1,7 @@
 {
   "anim": "run",
   "dir": "s",
-  "fps": 12,
+  "fps": 28,
   "loop": true,
   "frame_size": [
     256,
@@ -15,64 +15,80 @@
   "frames": [
     {
       "hand": [
-        90.92,
-        135.57
+        89.3,
+        122.69
       ],
       "weapon_behind": false,
       "impact": false
     },
     {
       "hand": [
-        90.35,
-        132.36
+        89.52,
+        132.13
       ],
       "weapon_behind": false,
       "impact": false
     },
     {
       "hand": [
-        91.49,
-        149.35
+        90.86,
+        143.59
       ],
       "weapon_behind": false,
       "impact": false
     },
     {
       "hand": [
-        92.02,
-        150.95
+        92.79,
+        148.11
       ],
       "weapon_behind": false,
       "impact": false
     },
     {
       "hand": [
-        90.83,
-        162.51
+        93.06,
+        147.04
       ],
       "weapon_behind": false,
       "impact": false
     },
     {
       "hand": [
-        92.02,
-        151.8
+        92.64,
+        148.04
       ],
       "weapon_behind": false,
       "impact": false
     },
     {
       "hand": [
-        91.49,
-        148.8
+        93.09,
+        152.42
       ],
       "weapon_behind": false,
       "impact": false
     },
     {
       "hand": [
-        90.35,
-        131.36
+        92.79,
+        151.78
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        90.86,
+        139.53
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        89.48,
+        125.24
       ],
       "weapon_behind": false,
       "impact": false

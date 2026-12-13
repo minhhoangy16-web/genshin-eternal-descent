@@ -2634,8 +2634,8 @@ func _test_sprite_pipeline() -> void:
 	for st in Direction8.PAINTED:
 		for an in ["idle", "run"]:
 			var en: Dictionary = AetherSprite._files.get(an, {}).get(st, {})
-			ok3 = ok3 and not en.is_empty() and str(en.get("src", "")).contains("sheets_3d") and int(en["n"]) == 8
-	check(ok3, "F8 loads the 3D-model Idle and Run strips for all 5 painted directions (8 frames each)")
+			ok3 = ok3 and not en.is_empty() and str(en.get("src", "")).contains("sheets_3d") and int(en["n"]) >= 8
+	check(ok3, "F8 loads the 3D-model Idle and Run strips for all 5 painted directions (8+ frames each)")
 	check(AetherSprite.status_label() == "SPRITES 3D", "Status label shows SPRITES 3D while the 3D strips are on")
 	player.sprite_anim = "idle"
 	await _snapshot_directions("qa_3d_model_directions")

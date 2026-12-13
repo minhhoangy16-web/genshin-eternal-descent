@@ -58,6 +58,48 @@ static func sword_grip(p: Dictionary, direction: Vector2, angle: float, thrust: 
 	return rest.lerp(swing, lift)
 
 
+## Foot offset for one leg at cycle phase u (0 = contact, forward).
+## Returns (x forward, lift up) in body pixels, scaled by how fast we move.
+static func leg_foot(u: float, moving: float) -> Vector2:
+	const STANCE := 0.4
+	const REACH := 8.0
+	var x: float
+	var lift: float
+	if u < STANCE:
+		x = REACH - 2.0 * REACH * (u / STANCE)
+		lift = 0.0
+	else:
+		var s := (u - STANCE) / (1.0 - STANCE)
+		var fwd := smoothstep(0.0, 1.0, minf(1.0, s * 1.15))
+		x = -REACH - 0.5 * REACH * sin(PI * minf(1.0, s * 2.2)) * (1.0 - fwd) + 2.0 * REACH * fwd
+		lift = 7.0 * sin(PI * pow(s, 0.8))
+	return Vector2(x, lift) * moving
+
+
+static func _draw_leg(ci: CanvasItem, p: Dictionary, hip: Vector2, foot: Vector2, moving: float, shade: float) -> void:
+	var ankle := Vector2(hip.x + foot.x, -2.0 - foot.y)
+	var span := ankle - hip
+	var length := 25.0
+	# knee pushes forward as the leg shortens (two equal segments)
+	var half := span.length() * 0.5
+	var bend := sqrt(maxf(0.0, (length * 0.5) * (length * 0.5) - half * half))
+	var knee := hip + span * 0.5 + Vector2(1, 0) * bend * (0.6 + 0.4 * moving)
+	var boot := c(BOOT.darkened(shade), p)
+	Art.poly_o(ci, _limb(hip, knee, 4.6, 4.0), boot, 2.0)
+	Art.poly_o(ci, _limb(knee, ankle, 4.0, 3.6), boot, 2.0)
+	# foot: points forward, toes dip while the foot is lifted behind
+	var toe_drop := clampf(foot.y / 9.0, 0.0, 1.0) * clampf(-foot.x / 8.0 + 0.3, 0.0, 1.0) * 4.0
+	Art.poly_o(ci, PackedVector2Array([ankle + Vector2(-4.5, -3), ankle + Vector2(3, -3), ankle + Vector2(7, 1.5 + toe_drop),
+		ankle + Vector2(-4.5, 2)]), boot.darkened(0.15), 2.0)
+
+
+static func _limb(a: Vector2, b: Vector2, wa: float, wb: float) -> PackedVector2Array:
+	var n := (b - a).normalized().orthogonal()
+	if n == Vector2.ZERO:
+		n = Vector2.RIGHT
+	return PackedVector2Array([a + n * wa, b + n * wb, b - n * wb, a - n * wa])
+
+
 static func draw_body(ci: CanvasItem, p: Dictionary) -> void:
 	var bob: float = p.get("bob", 0.0)
 	var walk: float = p.get("walk", 0.0)
@@ -67,9 +109,6 @@ static func draw_body(ci: CanvasItem, p: Dictionary) -> void:
 	ci.draw_set_transform_matrix(transform)
 
 	var y := -bob
-	var leg := sin(walk) * 5.0 * moving
-	var lift_l := maxf(leg, 0.0) * 0.6
-	var lift_r := maxf(-leg, 0.0) * 0.6
 
 	# Braid (behind the body)
 	Art.ellipse_o(ci, Vector2(-11, -55 + y), 5.0, 6.0, c(HAIR_DARK, p), 2.0)
@@ -81,13 +120,12 @@ static func draw_body(ci: CanvasItem, p: Dictionary) -> void:
 		Vector2(-4, -50 + y), Vector2(-24 - sway, -41 + y),
 		Vector2(-28 - sway, -32 + y), Vector2(-6, -44 + y)]), c(SCARF, p), 2.0)
 
-	# Legs / boots
-	Art.poly_o(ci, PackedVector2Array([
-		Vector2(-11, -24 + y), Vector2(-3, -24 + y),
-		Vector2(-3 + leg, -lift_l), Vector2(-12 + leg, -lift_l)]), c(BOOT, p), 2.0)
-	Art.poly_o(ci, PackedVector2Array([
-		Vector2(3, -24 + y), Vector2(11, -24 + y),
-		Vector2(12 - leg, -lift_r), Vector2(3 - leg, -lift_r)]), c(BOOT, p), 2.0)
+	# Legs / boots: run cycle with a planted stance foot, knee bend and a
+	# swing that kicks up behind and reaches forward (see leg_foot()).
+	var u := fposmod(walk / TAU, 1.0)
+	# far leg first, a shade darker so the two read apart
+	_draw_leg(ci, p, Vector2(-5, -24 + y), leg_foot(u, moving), moving, 0.25)
+	_draw_leg(ci, p, Vector2(5, -24 + y), leg_foot(fposmod(u + 0.5, 1.0), moving), moving, 0.0)
 
 	# Tunic
 	Art.poly_o(ci, PackedVector2Array([

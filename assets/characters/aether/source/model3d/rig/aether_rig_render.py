@@ -253,43 +253,126 @@ def pose_idle(t):
     return P, lift, False
 
 
+# ---------------------------------------------------------------- run cycle (leg IK)
+# Run v2: the legs are driven by two-bone IK along planned ankle paths, so the
+# stance foot stays flat and moves back at a steady speed (no knee pops), the
+# swing foot kicks up behind and reaches forward, and the hips dip at
+# mid-stance and rise in the short flight phase.
+RUN_FRAMES = 10
+RUN_FPS = 28
+RUN_STANCE = 0.30          # fraction of the cycle each foot is on the ground
+RUN_HALF_STRIDE = 0.100    # ankle travel either side of the stance centre (matches 360 px/s within ~20%)
+RUN_SWING_H = 0.085        # how high the ankle lifts in swing
+RUN_BOB = 0.010            # hip dip at mid-stance / rise in flight
+RUN_CROUCH = 0.012         # running crouch so the knees never lock
+
+
+def _seg_len(a, b):
+    return (Vector(a) - Vector(b)).length
+
+
+def _leg_geom(s):
+    hip = Vector(B["thigh." + s][0])
+    knee = Vector(B["shin." + s][0])
+    ankle = Vector(B["shin." + s][1])
+    l1 = (knee - hip).length
+    l2 = (ankle - knee).length
+    # rest angles from straight down, about X (+ = foot towards +Y, i.e. backwards)
+    a1 = math.atan2(knee.y - hip.y, hip.z - knee.z)
+    a2 = math.atan2(ankle.y - knee.y, knee.z - ankle.z)
+    return hip, ankle, l1, l2, a1, a2
+
+
+LEG = {s: _leg_geom(s) for s in ("L", "R")}
+
+
+def _smooth(x):
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def run_ankle(u):
+    """Ankle target for one leg at leg phase u in [0,1): (dy, dz, pitch_deg).
+    dy is relative to the hip's rest Y (negative = forward); dz is the lift
+    above the rest ankle height. u=0 is foot contact."""
+    A = RUN_HALF_STRIDE
+    D = RUN_STANCE
+    if u < D:
+        k = u / D
+        y = -A + 2 * A * k
+        z = 0.0
+        # heel peels off the ground in the last third of stance (toe stays down)
+        pitch = 34 * _smooth((k - 0.62) / 0.38)
+        return y, z, pitch
+    sw = (u - D) / (1 - D)
+    # back-kick then a long forward reach, landing slightly ahead of -A then settling
+    fwd = _smooth(min(1.0, sw * 1.15))
+    y = A + 0.45 * A * math.sin(math.pi * min(1.0, sw * 2.2)) * (1 - fwd) - 2 * A * fwd
+    z = RUN_SWING_H * math.sin(math.pi * sw ** 0.8)
+    # toes point down as the foot leaves, then come up before landing
+    pitch = 34 * (1 - _smooth(sw / 0.45)) - 14 * _smooth((sw - 0.55) / 0.45)
+    return y, z, pitch
+
+
+def leg_ik(s, dy, dz, pitch, hip_dz):
+    hip, ankle, l1, l2, a1, a2 = LEG[s]
+    ty = hip.y + 0.025 + dy
+    tz = ankle.z + dz
+    # heel lift pivots the foot about the toe: the ankle rises a little
+    if pitch > 0 and dz < 0.02:
+        foot_len, gamma = 0.086, math.radians(35)
+        tz += foot_len * (math.sin(gamma + math.radians(pitch)) - math.sin(gamma))
+    hy, hz = hip.y, hip.z + hip_dz
+    vy, vz = ty - hy, tz - hz
+    dist = math.hypot(vy, vz)
+    dist = min(dist, (l1 + l2) * 0.995)
+    phi = math.atan2(vy, -vz)                      # target direction from straight down
+    cos_a = (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)
+    alpha = math.acos(max(-1.0, min(1.0, cos_a)))
+    th1 = phi - alpha                              # knee bends forward
+    ky, kz = hy + l1 * math.sin(th1), hz - l1 * math.cos(th1)
+    th2 = math.atan2(ty - ky, kz - tz)
+    d_thigh = math.degrees(th1 - a1)
+    d_shin = math.degrees(th2 - a2) - d_thigh
+    d_foot = -(d_thigh + d_shin) + pitch
+    return d_thigh, d_shin, d_foot
+
+
 def pose_run(t):
-    # key 1 (t=0): left contact; key 4 & 8: both feet airborne; key 5: right contact
-    ph = 2 * math.pi * t
     P = {}
+    ph = 2 * math.pi * t
     c = math.cos(ph)
-    P["pelvis"] = rz(9 * c) @ rx(6)                 # hips turn with the forward leg
-    P["spine"] = rx(6) @ rz(-5 * c)
-    P["chest"] = rx(7) @ rz(-9 * c)                 # counter-rotation
-    P["neck"] = rx(-6)
-    P["head"] = rx(-12 + 2 * math.cos(2 * ph)) @ rz(4 * c)
-    for s, sg, legsign in (("L", 1, 1), ("R", -1, -1)):
-        # leg phase: left uses ph, right uses ph + pi
-        lp = ph if s == "L" else ph + math.pi
-        thigh = -34 * math.cos(lp) - 6                # forward at contact (neg), back at push-off
-        knee = 10 + 22 * bump(lp, 0.35 * math.pi, 0.45) + 88 * bump(lp, 1.4 * math.pi, 0.75)
-        foot = -12 * bump(lp, 0.0, 0.5) + 34 * bump(lp, 0.95 * math.pi, 0.45) - 8 * bump(lp, 1.55 * math.pi, 0.6)
-        P["thigh." + s] = rx(thigh) @ ry(-sg * 3)
-        P["shin." + s] = rx(knee)
-        P["foot." + s] = rx(foot)
-        # arms counter-swing: left arm goes back when the left leg is forward
-        swing = 38 * math.cos(lp)
-        P["shoulder." + s] = ry(sg * 4) @ rz(-sg * 4 * math.cos(lp))
-        P["upper_arm." + s] = rx(swing - 8) @ ry(sg * 66)
-        P["forearm." + s] = rz(-sg * (78 - 18 * math.cos(lp)))
+    # hips: dip at each mid-stance (t = D/2 and 0.5 + D/2), rise in flight
+    bob = -RUN_BOB * math.cos(4 * math.pi * (t - RUN_STANCE / 2)) - RUN_CROUCH
+    P["pelvis"] = rz(7 * c)
+    P["spine"] = rx(7) @ rz(-4 * c)
+    P["chest"] = rx(5 + 1.5 * math.cos(4 * math.pi * (t - RUN_STANCE / 2))) @ rz(-8 * c)
+    P["neck"] = rx(-5)
+    P["head"] = rx(-11 + 1.5 * math.cos(4 * math.pi * (t - RUN_STANCE / 2) + 0.6)) @ rz(3 * c)
+    for s, sg in (("L", 1), ("R", -1)):
+        u = (t + (0.0 if s == "L" else 0.5)) % 1.0
+        dy, dz, pitch = run_ankle(u)
+        # slight toe-out per leg
+        d_thigh, d_shin, d_foot = leg_ik(s, dy, dz, pitch, bob)
+        P["thigh." + s] = rx(d_thigh) @ ry(-sg * 3)
+        P["shin." + s] = rx(d_shin)
+        P["foot." + s] = rx(d_foot)
+        lp = 2 * math.pi * u                        # cos(lp)=1 at this leg's contact
+        swing = 34 * math.cos(lp)                   # this arm goes back when this leg is forward
+        P["shoulder." + s] = ry(sg * 4) @ rz(-sg * 3 * math.cos(lp))
+        P["upper_arm." + s] = rx(swing - 6) @ ry(sg * 66)
+        P["forearm." + s] = rz(-sg * (80 - 14 * math.cos(lp)))
         P["hand." + s] = rz(-sg * 8)
     lag = ph - 1.1
-    P["braid_1"] = rx(12 + 5 * math.sin(2 * lag)) @ ry(9 * math.sin(lag))
-    P["braid_2"] = rx(6 + 5 * math.sin(2 * lag - 0.8)) @ ry(9 * math.sin(lag - 0.6))
-    P["braid_3"] = rx(5 + 5 * math.sin(2 * lag - 1.6)) @ ry(10 * math.sin(lag - 1.2))
-    P["cape_1"] = rx(7 + 3 * math.sin(2 * lag)) @ ry(4 * math.sin(lag))
-    P["cape_2"] = rx(12 + 6 * math.sin(2 * lag - 0.9)) @ ry(6 * math.sin(lag - 0.7))
-    airborne = (abs(math.sin(2 * ph + math.pi / 2)) > 0.92) and math.cos(2 * (ph - 0.25 * math.pi)) < -0.9
-    lift = 0.010 * max(0.0, -math.cos(2 * (ph - 0.25 * math.pi)))   # highest on keys 4 and 8
-    return P, lift, airborne
+    P["braid_1"] = rx(12 + 4 * math.sin(4 * math.pi * t - 1.1)) @ ry(8 * math.sin(lag))
+    P["braid_2"] = rx(6 + 5 * math.sin(4 * math.pi * t - 1.9)) @ ry(9 * math.sin(lag - 0.6))
+    P["braid_3"] = rx(5 + 5 * math.sin(4 * math.pi * t - 2.7)) @ ry(10 * math.sin(lag - 1.2))
+    P["cape_1"] = rx(8 + 3 * math.sin(4 * math.pi * t - 1.0)) @ ry(4 * math.sin(lag))
+    P["cape_2"] = rx(13 + 5 * math.sin(4 * math.pi * t - 1.8)) @ ry(6 * math.sin(lag - 0.7))
+    return P, ("abs", bob), False
 
 
-ANIM = {"idle": (pose_idle, 8, 8), "run": (pose_run, 8, 12)}   # fn, frames, fps
+ANIM = {"idle": (pose_idle, 8, 8), "run": (pose_run, RUN_FRAMES, RUN_FPS)}   # fn, frames, fps
 
 
 def apply_pose(P, lift):
@@ -297,6 +380,10 @@ def apply_pose(P, lift):
         set_world_delta(n, P.get(n, Matrix.Identity(3)))
     rig.pose.bones["root"].location = (0, 0, 0)
     bpy.context.view_layer.update()
+    if isinstance(lift, tuple):          # IK poses: the hip height is planned, no auto-grounding
+        rig.pose.bones["root"].location = (0, lift[1], 0)
+        bpy.context.view_layer.update()
+        return
     # ground the lowest point of the feet, then add the gait lift
     low = 1e9
     for s in ("L", "R"):
@@ -440,6 +527,15 @@ for anim in args.anims.split(","):
                 meta["frames"].append({}); continue
             P, lift, air = fn(k / nframes) if not args.rest else ({}, 0.0, False)
             apply_pose(P, lift)
+            if os.environ.get("AETHER_DIAG"):
+                out = []
+                for sd in ("L", "R"):
+                    fb = rig.pose.bones["foot." + sd]
+                    an = rig.matrix_world @ fb.head
+                    to = rig.matrix_world @ fb.tail
+                    out.append(f"{sd} ank({an.y:+.3f},{an.z:.3f}) toe({to.y:+.3f},{to.z:.3f})")
+                print("DIAG", anim, d, k, " | ".join(out), flush=True)
+                continue
             path = os.path.join(args.out, f"_tmp_{anim}_{d}_{k}.png")
             scene.render.filepath = path
             bpy.ops.render.render(write_still=True)

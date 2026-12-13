@@ -120,6 +120,7 @@ Status 2026-11-21: Milestones 1–5, weapons A–D and the Milestone 6 engine pr
 - [x] Aether Sprite Model Sheet v4 (S, SE, E, NE, N) — source artwork for the animated preview
 - [x] Idle + Run style test (80 frames) — in game (F7 → SPRITES), with frame-specific weapon anchors
 - [x] Aether 3D rig in Blender (no Mixamo): Idle + Run rendered from the v4 model in 5 directions, F8 swaps them in
+- [x] Natural run legs: procedural legs with knee, planted stance and back kick; 3D Run re-rendered with IK (10 frames, 28 fps)
 - [x] Drawn emblems for all blessing givers and Duo, 15 category badges, rarity frames on reward cards
 - [x] Redrawn NPC portraits (eye colours, layered hair, one accessory each)
 - [~] Weapon sprites + attachment validation (Phase C) — gold sword sprite, shoulder Run and floating carry verified. Remaining painted weapon sprites are pending.

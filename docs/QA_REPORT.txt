@@ -1,4 +1,4 @@
-QA run 2026-12-13T09:08:21
+QA run 2026-12-13T12:04:53
 PASS  Settings save and load
 PASS  Corrupted settings file handled gracefully
 PASS  Main menu builds its UI
@@ -7,14 +7,14 @@ PASS  Camera exists
 PASS  HUD exists
 PASS  Effects layer exists
 PASS  Traveler starts at full HP (100)
-PASS  WASD moves the Traveler (moved 98 px)
+PASS  WASD moves the Traveler (moved 110 px)
 PASS  Traveler stops when keys are released
-PASS  Normal attack damages an enemy (33 dmg)
+PASS  Normal attack damages an enemy (21 dmg)
 PASS  Hits generate energy
 PASS  4-hit combo chains to the finisher (reached hit 4)
 PASS  Traveler returns to idle after the combo
 PASS  Holding attack enters the charge state
-PASS  Charged attack damages an enemy (71 dmg)
+PASS  Charged attack damages an enemy (73 dmg)
 PASS  Traveler recovers after the charged attack
 PASS  Space starts a dash
 PASS  Dash grants i-frames
@@ -77,31 +77,31 @@ PASS  Sword is unlocked from the start
 PASS  All 5 weapons are implemented
 PASS  Sword: equips correctly
 PASS  Sword: full 4-hit combo chains (reached 4)
-PASS  Sword: combo damages enemies (128 dmg)
+PASS  Sword: combo damages enemies (144 dmg)
 PASS  Sword: returns to idle after the combo
 PASS  Sword: holding attack charges
 PASS  Sword: charged attack releases an elemental projectile
-PASS  Sword: charged attack damages (98 dmg)
+PASS  Sword: charged attack damages (74 dmg)
 PASS  Sword: recovers after the charged attack
 PASS  Sword: collisions restored after attacks
 PASS  Claymore: equips correctly
 PASS  Claymore: full 4-hit combo chains (reached 4)
-PASS  Claymore: combo damages enemies (192 dmg)
+PASS  Claymore: combo damages enemies (217 dmg)
 PASS  Claymore: returns to idle after the combo
 PASS  Claymore: holding attack spins (charged state)
-PASS  Claymore: spin hits repeatedly (60 dmg)
+PASS  Claymore: spin hits repeatedly (51 dmg)
 PASS  Claymore: super armor — getting hit does not interrupt the spin
 PASS  Claymore: release ends with the slam and recovers
 PASS  Claymore: collisions restored after attacks
 PASS  Claymore deals 1.75x shield damage (17.5)
 PASS  Polearm: equips correctly
 PASS  Polearm: full 5-hit combo chains (reached 5)
-PASS  Polearm: combo damages enemies (128 dmg)
+PASS  Polearm: combo damages enemies (135 dmg)
 PASS  Polearm: returns to idle after the combo
 PASS  Polearm: holding attack charges
-PASS  Polearm: charged lunge moves Aether forward (292 px)
+PASS  Polearm: charged lunge moves Aether forward (255 px)
 PASS  Polearm: charged attack releases an elemental projectile
-PASS  Polearm: charged attack damages (69 dmg)
+PASS  Polearm: charged attack damages (68 dmg)
 PASS  Polearm: recovers after the charged attack
 PASS  Polearm: collisions restored after attacks
 PASS  Bow: equips correctly
@@ -110,11 +110,11 @@ PASS  Bow: combo damages enemies (56 dmg)
 PASS  Bow: returns to idle after the combo
 PASS  Bow: holding attack charges
 PASS  Bow: charged attack releases an elemental projectile
-PASS  Bow: charged attack damages (18 dmg)
+PASS  Bow: charged attack damages (19 dmg)
 PASS  Bow: recovers after the charged attack
 PASS  Bow: collisions restored after attacks
 PASS  Bow: arrow hits an enemy 400 px away and 7° off the cursor (aim assist)
-PASS  Bow: Aether keeps moving while shooting (170 px)
+PASS  Bow: Aether keeps moving while shooting (151 px)
 PASS  Bow: charge level rises gradually
 PASS  Bow: holding reaches full charge (Lv2)
 PASS  Bow: fully charged arrow pierces through several enemies
@@ -124,10 +124,10 @@ PASS  Bow: recovers after the aimed shot
 PASS  Bow: arrows break on the arena wall
 PASS  Catalyst: equips correctly
 PASS  Catalyst: full 4-hit combo chains (reached 4)
-PASS  Catalyst: combo damages enemies (99 dmg)
+PASS  Catalyst: combo damages enemies (109 dmg)
 PASS  Catalyst: returns to idle after the combo
 PASS  Catalyst: holding attack charges
-PASS  Catalyst: charged attack damages (58 dmg)
+PASS  Catalyst: charged attack damages (61 dmg)
 PASS  Catalyst: recovers after the charged attack
 PASS  Catalyst: collisions restored after attacks
 PASS  Catalyst: orbs home in on an enemy 25° off the cursor
@@ -235,11 +235,11 @@ PASS  The final chamber holds Maguu Kenki and has no exits
 PASS  Defeating Maguu Kenki completes the descent
 PASS  The descent summary screen appears
 PASS  Dying ends the descent with a summary
-PASS  Vaporize (Pyro on Hydro) x1.5 (x1.52)
-PASS  Vaporize (Hydro on Pyro) x2 (x1.94)
-PASS  Melt (Pyro on Cryo) x2 (x2.10)
+PASS  Vaporize (Pyro on Hydro) x1.5 (x1.54)
+PASS  Vaporize (Hydro on Pyro) x2 (x2.14)
+PASS  Melt (Pyro on Cryo) x2 (x1.96)
 PASS  Overloaded explodes and knocks enemies back
-PASS  Superconduct: +40% physical damage taken (x1.40)
+PASS  Superconduct: +40% physical damage taken (x1.49)
 PASS  Electro-Charged shocks the target over time
 PASS  Electro-Charged chains to a nearby wet enemy only
 PASS  Frozen: Hydro + Cryo freezes the enemy
@@ -254,11 +254,11 @@ PASS  Hyperbloom: Electro launches the core at an enemy
 PASS  Burgeon: Pyro detonates the core in a wide blast
 PASS  Crystallize drops a crystal shard
 PASS  Picking up the shard grants a shield (18)
-PASS  Reaction blessings boost reaction damage (x1.87)
+PASS  Reaction blessings boost reaction damage (x1.99)
 PASS  Reactions are counted for the run summary
 PASS  Infusion blessings add an element to attacks (Pyro on normal hits)
 PASS  Infusions have a short cooldown per enemy
-PASS  Elemental damage blessings (+50% Pyro: x1.55)
+PASS  Elemental damage blessings (+50% Pyro: x1.45)
 PASS  Thundering Retribution: crits add Electro
 PASS  Guoba, Oz and Rain Screen join the Traveler
 PASS  Guoba breathes Pyro fire on nearby enemies
@@ -308,7 +308,7 @@ PASS  Kenki's Judgment: standing close to him is safe (and he is vulnerable)
 PASS  Kenki's Judgment hits a Traveler who stays far away
 PASS  Maguu Kenki resists Frozen (shorter freeze)
 PASS  Breaking his poise stuns Maguu Kenki
-PASS  A poise-broken Kenki takes extra damage (x1.23)
+PASS  A poise-broken Kenki takes extra damage (x1.36)
 PASS  Reactions wear down his poise much faster
 PASS  Phase 2 begins at 66% HP — damage can't skip it
 PASS  He is immune while changing phase
@@ -438,7 +438,7 @@ PASS  Stopping switches to idle and keeps the direction
 PASS  Hit flash drives the character shader in sprite mode
 PASS  Dash afterimages copy the sprite frame in sprite mode (4 ghosts)
 PASS  Weapon PNG is used only if it exists (procedural sword until Phase C)
-PASS  F8 loads the 3D-model Idle and Run strips for all 5 painted directions (8 frames each)
+PASS  F8 loads the 3D-model Idle and Run strips for all 5 painted directions (8+ frames each)
 PASS  Status label shows SPRITES 3D while the 3D strips are on
 PASS  Running with the 3D strips uses the run strip and its hand anchor
 PASS  Pressing F8 again goes back to the painted strips

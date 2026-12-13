@@ -812,7 +812,7 @@ func _update_anim(delta: float) -> void:
 	if (state == S.NORMAL or sword_step) and spd > 1.0:
 		gait_direction = Direction8.pick(_move_vel, gait_direction)
 		gait_time += delta * clampf(spd / maxf(stats.move_speed, 1.0), 0.2, 1.25)
-		walk_phase += delta * 14.0 * clampf(spd / stats.move_speed, 0.3, 1.3)
+		walk_phase += delta * 18.0 * clampf(spd / stats.move_speed, 0.3, 1.3)
 	squash = lerpf(squash, 1.0, minf(10.0 * delta, 1.0))
 
 
