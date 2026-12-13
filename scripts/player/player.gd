@@ -463,6 +463,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		AetherSprite.cycle_mode()  # debug switch: OFF -> SPRITES -> TEST
 		get_viewport().set_input_as_handled()
 		return
+	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo \
+			and event.physical_keycode == KEY_F8:
+		AetherSprite.toggle_3d()  # debug switch: painted <-> 3D-rendered Idle/Run
+		get_viewport().set_input_as_handled()
+		return
 	if state == S.DEAD or input_locked:
 		return
 	if not combat_enabled:

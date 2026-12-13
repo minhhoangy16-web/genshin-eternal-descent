@@ -97,13 +97,15 @@ Status 2026-11-21: Milestones 1–5, weapons A–D and the Milestone 6 engine pr
 - [x] Lisa's archives: unlock givers, artifacts, the Geo element
 - [x] Katheryne's records board: lifetime stats + last 8 descents
 - [x] Venti / Katheryne / Lisa / Amber dialogue with conditions; seen conversations saved
+- [x] Interactive topic menus for the four hub NPCs: 5 topics each, unlocked by progress, return to the menu after each topic, Goodbye/Esc to leave; records, archives and training stay one choice away
+- [x] 18 more conditional story talks and 17 more idle lines (first fall, victories, weapon and archive unlocks, Maguu Kenki, number of descents)
 - [x] Amber → Training Arena
 - [x] Domain Gate: weapon + element selection, begin descent
 - [x] Hub evolves visually (lanterns, flowers, banners, golden gate, trophy, library glow)
 - [x] Return to Mondstadt after victory, defeat or abandoning
 - [x] Geo Traveler: Starfell Sword (construct) + Wake of Earth
-- [x] Encounter chambers: Bennett, Furina, Nahida, Venti (2 choices each)
-- [x] Dialogue box with portraits, typewriter text, choices
+- [x] Encounter chambers: Bennett, Furina, Nahida, Venti (2 choices each, 3 openings each, a reaction line after the choice)
+- [x] Dialogue box with portraits, typewriter text, choices (up to 9, Esc to leave in the hub)
 - [x] Autosave + backup save, corruption recovery, type-safe loading
 - [x] Upgrades applied to every descent; Statue's Grace revive; Archon's Favor rarity luck; Dandelion Tea chamber heal
 - [ ] More Traveler elements (Electro, Dendro, Hydro, Pyro)
@@ -117,6 +119,9 @@ Status 2026-11-21: Milestones 1–5, weapons A–D and the Milestone 6 engine pr
 - [x] Debug switch F7: OFF / SPRITES / TEST (procedural is the default)
 - [x] Aether Sprite Model Sheet v4 (S, SE, E, NE, N) — source artwork for the animated preview
 - [x] Idle + Run style test (80 frames) — in game (F7 → SPRITES), with frame-specific weapon anchors
+- [x] Aether 3D rig in Blender (no Mixamo): Idle + Run rendered from the v4 model in 5 directions, F8 swaps them in
+- [x] Drawn emblems for all blessing givers and Duo, 15 category badges, rarity frames on reward cards
+- [x] Redrawn NPC portraits (eye colours, layered hair, one accessory each)
 - [~] Weapon sprites + attachment validation (Phase C) — gold sword sprite, shoulder Run and floating carry verified. Remaining painted weapon sprites are pending.
 - [~] Full animation set (Phase D) — four sword combo steps, charge hold and release, and sword dash. Other actions, portraits, and key art are pending.
 

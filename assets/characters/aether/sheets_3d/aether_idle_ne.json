@@ -1,0 +1,81 @@
+{
+  "anim": "idle",
+  "dir": "ne",
+  "fps": 8,
+  "loop": true,
+  "frame_size": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    236
+  ],
+  "source": "aether_v4_rigged.blend (3D toon render)",
+  "frames": [
+    {
+      "hand": [
+        179.09,
+        130.58
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        179.36,
+        130.39
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        179.99,
+        129.92
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        180.62,
+        129.43
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        180.87,
+        129.23
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        180.62,
+        129.43
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        179.99,
+        129.92
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        179.36,
+        130.39
+      ],
+      "weapon_behind": false,
+      "impact": false
+    }
+  ]
+}

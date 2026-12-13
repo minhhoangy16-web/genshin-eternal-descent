@@ -22,6 +22,9 @@ extends RefCounted
 enum Mode { OFF, SPRITES, TEST }
 
 const SHEETS_DIR := "res://assets/characters/aether/sheets/"
+## 3D toon renders of the rigged v4 model (Idle + Run so far). F8 swaps them in
+## while SPRITES mode is on; any animation they do not cover keeps the painted strip.
+const SHEETS_3D_DIR := "res://assets/characters/aether/sheets_3d/"
 const FRAME := 256
 const ANCHOR := Vector2(128, 236)
 ## Painted at 2x display size: a 220 px figure shows about 110 world px tall.
@@ -39,6 +42,7 @@ static var _files := {}  # anim -> strip -> entry
 static var _files_loaded := false
 static var _test := {}
 static var _registered := {}  # strips injected by code (QA tests)
+static var use_3d := false
 
 
 # --------------------------------------------------------------------------
@@ -66,13 +70,24 @@ static func mode_name() -> String:
 	return MODE_NAMES[mode]
 
 
+## F8 (debug): swap the 3D-rendered Idle/Run strips in or out.
+static func toggle_3d() -> bool:
+	use_3d = not use_3d
+	if _files_loaded:
+		reload_files()
+	print("[AetherSprite] 3D strips: %s" % ("ON" if use_3d else "OFF"))
+	return use_3d
+
+
 ## Short label shown above Aether while a non-default mode is on.
 static func status_label() -> String:
 	match mode:
 		Mode.TEST:
 			return "SPRITE TEST"
 		Mode.SPRITES:
-			return "SPRITES" if strip_count() > 0 else "SPRITES: none (fallback)"
+			if strip_count() == 0:
+				return "SPRITES: none (fallback)"
+			return "SPRITES 3D" if use_3d else "SPRITES"
 	return ""
 
 
@@ -85,6 +100,9 @@ static func reload_files() -> void:
 	for anim in ANIMS:
 		for strip in Direction8.PAINTED:
 			var base: String = SHEETS_DIR + "aether_%s_%s" % [anim, strip]
+			var base_3d: String = SHEETS_3D_DIR + "aether_%s_%s" % [anim, strip]
+			if use_3d and ResourceLoader.exists(base_3d + ".png"):
+				base = base_3d
 			if not ResourceLoader.exists(base + ".png"):
 				continue
 			var tex := load(base + ".png") as Texture2D
@@ -101,6 +119,7 @@ static func reload_files() -> void:
 			if entry.is_empty():
 				push_warning("AetherSprite: %s.png rejected (frame size mismatch)" % base)
 				continue
+			entry["src"] = base
 			for layer in ["upper", "legs"]:
 				var layer_path := base + "_" + str(layer) + ".png"
 				if ResourceLoader.exists(layer_path):

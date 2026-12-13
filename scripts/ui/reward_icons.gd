@@ -133,8 +133,11 @@ static func draw_reward_icon(ci: CanvasItem, c: Vector2, reward: String, provide
 			ci.draw_circle(c, r * 0.16, ARTIFACT.darkened(0.3))
 
 
-## Provider emblem: initial letter in their colour (placeholder art).
+## Provider emblem (see Emblems); unknown givers fall back to their initial.
 static func draw_provider_glyph(ci: CanvasItem, c: Vector2, provider: String, r: float) -> void:
+	if Emblems.has_provider(provider):
+		Emblems.draw_provider(ci, c, provider, r, BoonDB.provider_color(provider).darkened(0.1))
+		return
 	var info := BoonDB.provider(provider)
 	var letter := str(info.get("glyph", str(info.get("name", "?")).substr(0, 1)))
 	if provider == "duo":

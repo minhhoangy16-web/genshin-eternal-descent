@@ -174,6 +174,8 @@ func _run_all() -> void:
 	await _test_geo()
 	await _test_events()
 	await _test_hub()
+	await _test_dialogue_topics()
+	_test_ui_art()
 	await _test_sprite_pipeline()
 	GameState.progress = GameState.default_progress.duplicate(true)
 	GameState.selected_element = Element.Type.ANEMO
@@ -2286,6 +2288,224 @@ func _test_hub() -> void:
 	fresh_progress()
 
 
+## Interactive dialogue: hub topic menus (data, conditions, menu loop,
+## goodbye, Esc, station functions) and encounter opening variants.
+func _test_dialogue_topics() -> void:
+	# --- Data ---
+	var f := FileAccess.open("res://data/dialogue/hub.json", FileAccess.READ)
+	var data = JSON.parse_string(f.get_as_text()) if f != null else null
+	check(typeof(data) == TYPE_DICTIONARY, "hub.json parses")
+	var lines_ok := true
+	var counts_ok := true
+	var ids_ok := true
+	var known := {}
+	for npc in ["venti", "katheryne", "lisa", "amber"]:
+		var d: Dictionary = data.get(npc, {}) if typeof(data) == TYPE_DICTIONARY else {}
+		var talks: Array = d.get("talks", [])
+		var topics: Array = d.get("topics", [])
+		var idle: Array = d.get("idle", [])
+		counts_ok = counts_ok and talks.size() >= 4 and topics.size() >= 3 and topics.size() <= 5 and idle.size() >= 5
+		for entry in talks + topics:
+			var ls = entry.get("lines", [])
+			lines_ok = lines_ok and typeof(ls) == TYPE_ARRAY and not (ls as Array).is_empty()
+			if typeof(ls) == TYPE_ARRAY:
+				for l in ls:
+					lines_ok = lines_ok and str(l).strip_edges() != ""
+			var id := str(entry.get("id", ""))
+			ids_ok = ids_ok and id != "" and id != "bye" and not known.has(id)
+			known[id] = true
+		for t in topics:
+			lines_ok = lines_ok and str(t.get("text", "")) != ""
+		for i in idle:
+			lines_ok = lines_ok and typeof(i) == TYPE_ARRAY and not (i as Array).is_empty()
+	check(lines_ok and ids_ok, "Every hub talk, topic and idle line has text; ids are unique")
+	check(counts_ok, "Each hub NPC has 4+ talks, 3-5 topics and 5+ idle lines")
+
+	# --- Topic menu ---
+	fresh_progress()
+	for id in ["venti_intro", "katheryne_intro", "lisa_intro", "amber_intro"]:
+		GameState.mark_dialogue_seen(id)
+	await new_hub()
+	var hub = arena
+	var ids: Array = []
+	for c in hub.menu_choices("venti"):
+		ids.append(str(c["id"]))
+	check(ids.has("venti_t_domain") and not ids.has("venti_t_givers") and not ids.has("venti_t_kenki") and ids.back() == "bye",
+		"Topic menu: starting topics, later ones hidden, Goodbye last")
+	hub.talk("venti")
+	await get_tree().process_frame
+	var box = hub.ui
+	check(box != null and box.get_script() == DIALOGUE and hub.last_dialogue_id == "" and box.choices.size() == ids.size(),
+		"With no story pending, talking opens a greeting + the topic menu")
+	await _finish_dialogue(box)
+	check(is_instance_valid(box) and box._choice_box.visible, "The topic menu appears after the greeting")
+	await snapshot("qa_hub_topics")
+	if is_instance_valid(box):
+		box.choose("venti_t_domain")
+	await get_tree().process_frame
+	var topic_lines: Array = hub._find_topic("venti", "venti_t_domain").get("lines", [])
+	check(is_instance_valid(box) and hub.ui == box and hub.last_topic_id == "venti_t_domain" and box.lines == topic_lines and not box._choice_box.visible,
+		"Choosing a topic plays its lines in the same box")
+	await _finish_dialogue(box)
+	var back := false
+	var marked_new := true
+	if is_instance_valid(box):
+		back = box._choice_box.visible and str(box.choices.back()["id"]) == "bye"
+		for c in box.choices:
+			if str(c["id"]) == "venti_t_domain":
+				marked_new = str(c["text"]).contains("(new)")
+	check(back and not marked_new and (GameState.progress["dialogue_seen"] as Array).has("venti_t_domain"),
+		"After a topic the menu returns; asked topics are remembered")
+	if is_instance_valid(box):
+		box.choose("bye")
+	await get_tree().process_frame
+	check(hub.ui == null and not is_instance_valid(box) and not player.input_locked, "Goodbye closes the conversation")
+	# Esc leaves too
+	hub.talk("lisa")
+	await get_tree().process_frame
+	var esc := InputEventAction.new()
+	esc.action = "pause"
+	esc.pressed = true
+	if hub.ui != null:
+		hub.ui._unhandled_input(esc)
+	await get_tree().process_frame
+	check(hub.ui == null and not hub._menu_panel.visible, "Esc closes a conversation")
+
+	# --- Conditions ---
+	GameState.progress["runs_started"] = 1
+	GameState.progress["bosses_defeated"] = 1
+	ids.clear()
+	for c in hub.menu_choices("venti"):
+		ids.append(str(c["id"]))
+	check(ids.has("venti_t_givers") and ids.has("venti_t_kenki") and ids.size() <= int(hub.get_script().get_script_constant_map()["MAX_TOPICS"]) + 1,
+		"New topics appear as you progress (descents, Maguu Kenki); the menu stays short")
+	GameState.progress["chambers_cleared"] = 8
+	var amber_ids: Array = []
+	for t in hub.available_topics("amber"):
+		amber_ids.append(str(t["id"]))
+	check(not amber_ids.has("amber_t_kenki"), "Topics can also disappear (bosses_max)")
+	check(not hub._cond_ok({"weapon": "bow"}) and not hub._cond_ok({"unlock_kind": "artifact"}) and not hub._cond_ok({"upgrades_min": 3}),
+		"Weapon, archive and upgrade conditions start closed")
+	GameState.progress["unlocked_weapons"] = ["sword", "bow"]
+	GameState.progress["unlocks"] = ["artifact_deepwood"]
+	GameState.progress["upgrades"] = {"vitality": 3}
+	check(hub._cond_ok({"weapon": "bow", "weapons_min": 2, "unlock_kind": "artifact", "unlocks_min": 1, "upgrades_min": 3, "seen": "venti_t_domain"}),
+		"Conditions read weapon unlocks, archive unlocks, upgrades and asked topics")
+
+	# --- A story talk leads into the menu ---
+	GameState.progress["deaths"] = 1
+	hub.talk("venti")
+	await get_tree().process_frame
+	box = hub.ui
+	check(hub.last_dialogue_id == "venti_first_fall" and box != null and box.choices.size() >= 2 and str(box.choices.back()["id"]) == "bye",
+		"A pending story talk plays first, then the topic menu")
+	await _finish_dialogue(box)
+	if is_instance_valid(box):
+		box.choose("bye")
+	await get_tree().process_frame
+	check(hub.ui == null and (GameState.progress["dialogue_seen"] as Array).has("venti_first_fall"), "The story talk is remembered after leaving the menu")
+
+	# --- Station functions stay reachable ---
+	for spec in [["katheryne", "records"], ["lisa", "archives"]]:
+		hub.talk(spec[0])
+		await get_tree().process_frame
+		var sbox = hub.ui
+		var has_station := false
+		if sbox != null:
+			for c in sbox.choices:
+				has_station = has_station or str(c["id"]) == spec[1]
+		await _finish_dialogue(sbox)
+		if is_instance_valid(sbox):
+			sbox.choose(spec[1])
+		await get_tree().process_frame
+		var screen = hub.ui
+		if spec[0] == "katheryne":
+			check(has_station and screen != null and screen.get_script() == RECORDS, "Katheryne's menu: \"Show me the records\" opens the records")
+		else:
+			check(has_station and screen != null and screen.get_script() == META_SHOP and screen.mode == "archives", "Lisa's menu: \"Open the archives\" opens the archives")
+		if screen != null and screen.has_method("_close"):
+			screen._close()
+		await get_tree().process_frame
+	var amber_station := false
+	for c in hub.menu_choices("amber"):
+		amber_station = amber_station or str(c["id"]) == "train"
+	hub.talk("amber")
+	await get_tree().process_frame
+	box = hub.ui
+	await _finish_dialogue(box)
+	if is_instance_valid(box):
+		box.choose("train")
+	await get_tree().process_frame
+	check(amber_station and hub.ui == null and GameState.run == null, "Amber's menu still leads to the training grounds")
+	arena.queue_free()
+	await get_tree().process_frame
+
+	# --- Encounter openings ---
+	var rr = load("res://scripts/rooms/run_room.gd")
+	var events: Dictionary = rr.get_script_constant_map()["EVENTS"]
+	var expected := {"bennett": ["risk", "safe"], "furina": ["wager", "applause"], "nahida": ["knowledge", "seed"], "venti": ["song", "wind"]}
+	var ev_ok := true
+	for npc in expected:
+		var sets: Array = rr.event_line_sets(npc)
+		ev_ok = ev_ok and sets.size() >= 3
+		for s in sets:
+			ev_ok = ev_ok and typeof(s) == TYPE_ARRAY and (s as Array).size() >= 1
+		var cids: Array = []
+		for c in events[npc]["choices"]:
+			cids.append(str(c["id"]))
+		ev_ok = ev_ok and cids == expected[npc]
+		for cid in cids:
+			ev_ok = ev_ok and str((events[npc].get("reactions", {}) as Dictionary).get(cid, "")) != ""
+	check(ev_ok, "Every encounter has 3 openings, the same choice ids and a reaction line per choice")
+	fresh_progress()
+	GameState.start_run(402)
+	var run = GameState.run
+	run.depth = 2
+	run.node_index = 0
+	run._set_type(2, 0, "event")
+	run.map[2][0]["npc"] = "furina"
+	await new_run_room()
+	var openings := {}
+	var in_sets := true
+	for i in 6:
+		arena.start_event("furina")
+		await get_tree().process_frame
+		in_sets = in_sets and rr.event_line_sets("furina").has(arena.event_lines) and arena.event_box.lines == arena.event_lines
+		openings[str(arena.event_lines[0])] = true
+		arena.event_box.choose("applause")
+		await get_tree().process_frame
+	check(in_sets and openings.size() >= 2, "Repeat encounters vary their opening lines (%d different)" % openings.size())
+	check(arena.last_event_reaction == "Finally, some appreciation!" and arena.doors[0].enabled, "The guest reacts to your choice, then the doors open")
+	get_tree().paused = false
+	GameState.run = null
+	fresh_progress()
+
+
+# --------------------------------------------------------------------------
+# UI art: giver emblems, category badges, NPC portraits
+# --------------------------------------------------------------------------
+func _test_ui_art() -> void:
+	var d := BoonDB.data()
+	var missing: Array = []
+	for b in d.get("blessings", []):
+		var p := str(b.get("provider", ""))
+		if not Emblems.has_provider(p) and not missing.has(p):
+			missing.append(p)
+	check(missing.is_empty(), "Every blessing giver has a drawn emblem (missing: %s)" % str(missing))
+	var cats: Array = []
+	for list in ["blessings", "refinements", "artifacts"]:
+		for b in d.get(list, []):
+			var c := str(b.get("category", ""))
+			if not Emblems.CATEGORY_ICONS.has(c) and not cats.has(c):
+				cats.append(c)
+	check(cats.is_empty(), "Every blessing category has a badge icon (missing: %s)" % str(cats))
+	var no_look: Array = []
+	for id in NpcArt.NPCS:
+		if str(NpcArt.info(id).get("look", "")) == "":
+			no_look.append(id)
+	check(no_look.is_empty(), "Every NPC has a portrait style (missing: %s)" % str(no_look))
+
+
 # --------------------------------------------------------------------------
 # Milestone 6 — sprite rendering pipeline (visual only, behind a debug switch)
 # --------------------------------------------------------------------------
@@ -2404,6 +2624,31 @@ func _test_sprite_pipeline() -> void:
 	await secs(0.3)
 	check(WeaponSprites.has_sprite("sword") == ResourceLoader.exists("res://assets/weapons/sword.png"),
 		"Weapon PNG is used only if it exists (procedural sword until Phase C)")
+
+	# 3D model strips (F8): Idle + Run rendered from the rigged Blender model
+	AetherSprite.set_mode(AetherSprite.Mode.SPRITES)
+	if not AetherSprite.use_3d:
+		AetherSprite.toggle_3d()
+	AetherSprite.reload_files()
+	var ok3 := true
+	for st in Direction8.PAINTED:
+		for an in ["idle", "run"]:
+			var en: Dictionary = AetherSprite._files.get(an, {}).get(st, {})
+			ok3 = ok3 and not en.is_empty() and str(en.get("src", "")).contains("sheets_3d") and int(en["n"]) == 8
+	check(ok3, "F8 loads the 3D-model Idle and Run strips for all 5 painted directions (8 frames each)")
+	check(AetherSprite.status_label() == "SPRITES 3D", "Status label shows SPRITES 3D while the 3D strips are on")
+	player.sprite_anim = "idle"
+	await _snapshot_directions("qa_3d_model_directions")
+	Input.action_press("move_right")
+	await secs(0.3)
+	var p3: Dictionary = player._art_params()
+	var r3 := AetherSprite.resolve(p3)
+	check(not r3.is_empty() and r3["anim"] == "run" and AetherSprite.hand_local(p3) is Vector2, "Running with the 3D strips uses the run strip and its hand anchor")
+	await snapshot("qa_3d_model_run_e")
+	Input.action_release("move_right")
+	AetherSprite.toggle_3d()
+	check(not AetherSprite.use_3d and not str(AetherSprite._files.get("idle", {}).get("s", {}).get("src", "sheets_3d")).contains("sheets_3d"),
+		"Pressing F8 again goes back to the painted strips")
 
 	# Switch back: original behaviour
 	AetherSprite.set_mode(AetherSprite.Mode.OFF)

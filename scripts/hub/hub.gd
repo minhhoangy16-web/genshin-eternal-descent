@@ -3,7 +3,7 @@ extends Node2D
 ## Walk around (WASD, Space to dash), press E near something to use it:
 ##   Statue of the Seven  permanent upgrades (Starglitter)
 ##   Domain Gate          choose weapon + Traveler element, begin a descent
-##   Venti                story and hints
+##   Venti                story and hints (every NPC: talks + topic menu)
 ##   Katheryne            records board (statistics, recent descents)
 ##   Lisa                 archives: unlock givers, artifacts, Geo
 ##   Amber                training grounds (Training Arena)
@@ -19,6 +19,15 @@ const MetaShopScript := preload("res://scripts/ui/meta_shop_screen.gd")
 const RecordsScript := preload("res://scripts/ui/records_screen.gd")
 const WeaponSelectScript := preload("res://scripts/ui/weapon_select.gd")
 const DIALOGUE_PATH := "res://data/dialogue/hub.json"
+## Topics shown at once in an NPC's menu (plus the station and goodbye).
+const MAX_TOPICS := 4
+const BYE_ID := "bye"
+## NPC functions reachable from the topic menu (labels can be changed in hub.json).
+const STATIONS := {
+	"katheryne": {"id": "records", "text": "Show me the records"},
+	"lisa": {"id": "archives", "text": "Open the archives"},
+	"amber": {"id": "train", "text": "Take me to the training grounds"},
+}
 
 var bounds := Rect2(-1000, -640, 2000, 1220)
 var transitions_enabled := true  # QA turns this off to stay in the scene
@@ -31,6 +40,9 @@ var stations: Array = []
 var focus = null
 var ui = null  # the open dialogue / screen, if any
 var last_dialogue_id := ""
+var last_topic_id := ""
+var _talk_npc := ""
+var _talk_then := "menu"
 var _ui_layer: CanvasLayer
 var _hud: Control
 var _prompt := ""
@@ -225,6 +237,16 @@ func use(s) -> void:
 # --------------------------------------------------------------------------
 # NPCs and dialogue
 # --------------------------------------------------------------------------
+## Data: data/dialogue/hub.json. For each NPC:
+##   talks   scripted conversations, played once each, in order, when their
+##           `when` conditions are met. "then" says what follows the lines:
+##           "menu" (default, the topic menu), "close", "station" (opens the
+##           NPC's screen directly) or "offer" (station choice + "Maybe later").
+##   topics  menu entries {id, text, when, lines}; asking one plays its lines
+##           and returns to the menu. Asked topics are saved like talks.
+##   idle    greetings used when no talk is pending.
+##   station {text} label of the choice that opens the NPC's screen.
+##   bye     label of the choice that ends the conversation.
 func _load_dialogue() -> void:
 	var f := FileAccess.open(DIALOGUE_PATH, FileAccess.READ)
 	if f == null:
@@ -232,6 +254,11 @@ func _load_dialogue() -> void:
 	var parsed = JSON.parse_string(f.get_as_text())
 	if typeof(parsed) == TYPE_DICTIONARY:
 		_dialogue_data = parsed
+
+
+func _npc_data(npc: String) -> Dictionary:
+	var d = _dialogue_data.get(npc, {})
+	return d if typeof(d) == TYPE_DICTIONARY else {}
 
 
 func _cond_ok(when: Dictionary) -> bool:
@@ -242,25 +269,125 @@ func _cond_ok(when: Dictionary) -> bool:
 		return false
 	if when.has("deaths_min") and int(p.get("deaths", 0)) < int(when["deaths_min"]):
 		return false
+	if when.has("deaths_max") and int(p.get("deaths", 0)) > int(when["deaths_max"]):
+		return false
 	if when.has("bosses_min") and int(p.get("bosses_defeated", 0)) < int(when["bosses_min"]):
+		return false
+	if when.has("bosses_max") and int(p.get("bosses_defeated", 0)) > int(when["bosses_max"]):
+		return false
+	if when.has("runs_completed_min") and int(p.get("runs_completed", 0)) < int(when["runs_completed_min"]):
+		return false
+	if when.has("chambers_min") and int(p.get("chambers_cleared", 0)) < int(when["chambers_min"]):
+		return false
+	if when.has("upgrades_min") and total_upgrade_ranks() < int(when["upgrades_min"]):
 		return false
 	if when.has("unlock") and not GameState.has_unlock(str(when["unlock"])):
 		return false
+	if when.has("not_unlock") and GameState.has_unlock(str(when["not_unlock"])):
+		return false
+	if when.has("unlocks_min") and _count_array(p.get("unlocks", [])) < int(when["unlocks_min"]):
+		return false
+	if when.has("unlock_kind") and not _has_unlock_kind(str(when["unlock_kind"])):
+		return false
+	if when.has("weapon") and not GameState.is_weapon_unlocked(str(when["weapon"])):
+		return false
+	if when.has("weapons_min") and _count_array(p.get("unlocked_weapons", [])) < int(when["weapons_min"]):
+		return false
+	if when.has("seen") and not _count_seen(str(when["seen"])):
+		return false
 	return true
+
+
+func _count_array(v) -> int:
+	return (v as Array).size() if typeof(v) == TYPE_ARRAY else 0
+
+
+func _count_seen(id: String) -> bool:
+	var seen = GameState.progress.get("dialogue_seen", [])
+	return typeof(seen) == TYPE_ARRAY and (seen as Array).has(id)
+
+
+func _has_unlock_kind(kind: String) -> bool:
+	var unl = GameState.progress.get("unlocks", [])
+	if typeof(unl) != TYPE_ARRAY:
+		return false
+	for id in unl:
+		if str(MetaDB.unlock(str(id)).get("kind", "")) == kind:
+			return true
+	return false
+
+
+func _when_of(entry: Dictionary) -> Dictionary:
+	var w = entry.get("when", {})
+	return w if typeof(w) == TYPE_DICTIONARY else {}
 
 
 ## The next conversation for this NPC: the first unseen one whose
 ## conditions are met, otherwise a random idle line.
 func pick_conversation(npc: String) -> Dictionary:
-	var d: Dictionary = _dialogue_data.get(npc, {})
-	var seen: Array = GameState.progress.get("dialogue_seen", [])
+	var d := _npc_data(npc)
 	for talk_data in d.get("talks", []):
-		if seen.has(str(talk_data["id"])):
+		if typeof(talk_data) != TYPE_DICTIONARY or _count_seen(str(talk_data.get("id", ""))):
 			continue
-		if _cond_ok(talk_data.get("when", {})):
+		if _cond_ok(_when_of(talk_data)):
 			return talk_data
 	var idle: Array = d.get("idle", [["..."]])
+	if idle.is_empty():
+		idle = [["..."]]
 	return {"id": "", "lines": idle[randi() % idle.size()]}
+
+
+## Topics the menu offers right now, in data order. When more than
+## MAX_TOPICS are available, topics already asked make room for new ones.
+func available_topics(npc: String) -> Array:
+	var out: Array = []
+	for t in _npc_data(npc).get("topics", []):
+		if typeof(t) == TYPE_DICTIONARY and _cond_ok(_when_of(t)):
+			out.append(t)
+	var i := out.size() - 1
+	while out.size() > MAX_TOPICS and i >= 0:
+		if _count_seen(str(out[i].get("id", ""))):
+			out.remove_at(i)
+		i -= 1
+	while out.size() > MAX_TOPICS:
+		out.pop_back()
+	return out
+
+
+func _find_topic(npc: String, id: String) -> Dictionary:
+	if id == "":
+		return {}
+	for t in _npc_data(npc).get("topics", []):
+		if typeof(t) == TYPE_DICTIONARY and str(t.get("id", "")) == id:
+			return t
+	return {}
+
+
+## The choice that opens this NPC's screen ({} if the NPC has none).
+func station_choice(npc: String) -> Dictionary:
+	if not STATIONS.has(npc):
+		return {}
+	var c: Dictionary = (STATIONS[npc] as Dictionary).duplicate()
+	var custom = _npc_data(npc).get("station", {})
+	if typeof(custom) == TYPE_DICTIONARY and custom.has("text"):
+		c["text"] = str(custom["text"])
+	return c
+
+
+## Topic menu: available topics, the station function, then goodbye.
+func menu_choices(npc: String) -> Array:
+	var out: Array = []
+	for t in available_topics(npc):
+		var id := str(t.get("id", ""))
+		var text := str(t.get("text", id))
+		if not _count_seen(id):
+			text += "   (new)"
+		out.append({"id": id, "text": text})
+	var st := station_choice(npc)
+	if not st.is_empty():
+		out.append(st)
+	out.append({"id": BYE_ID, "text": str(_npc_data(npc).get("bye", "Goodbye"))})
+	return out
 
 
 func talk(npc: String) -> void:
@@ -268,28 +395,54 @@ func talk(npc: String) -> void:
 		return
 	var conv := pick_conversation(npc)
 	last_dialogue_id = str(conv.get("id", ""))
+	last_topic_id = ""
+	_talk_npc = npc
+	_talk_then = str(conv.get("then", "menu")) if last_dialogue_id != "" else "menu"
 	var choices: Array = []
-	if npc == "amber":
-		choices = [{"id": "train", "text": "Take me to the training grounds"}, {"id": "stay", "text": "Maybe later"}]
+	match _talk_then:
+		"menu":
+			choices = menu_choices(npc)
+		"offer":
+			var st := station_choice(npc)
+			if not st.is_empty():
+				choices = [st, {"id": "stay", "text": "Maybe later"}]
+	var lines: Array = conv.get("lines", ["..."])
 	var box = DialogueScript.new()
+	box.cancel_id = BYE_ID
 	add_child(box)
-	box.setup(npc, conv.get("lines", ["..."]), choices)
-	box.finished.connect(_on_talk_done.bind(npc, last_dialogue_id))
+	box.setup(npc, lines if not lines.is_empty() else ["..."], choices)
+	box.finished.connect(_on_talk_done)
 	ui = box
 
 
-func _on_talk_done(choice: String, npc: String, conv_id: String) -> void:
+## The box reports a choice ("" when it had none). Topics keep the same
+## box open and return to the menu; anything else ends the conversation.
+func _on_talk_done(choice: String) -> void:
+	var npc := _talk_npc
+	if last_dialogue_id != "":
+		GameState.mark_dialogue_seen(last_dialogue_id)
+	var topic := _find_topic(npc, choice)
+	if not topic.is_empty() and is_instance_valid(ui) and ui.has_method("play"):
+		last_topic_id = choice
+		GameState.mark_dialogue_seen(choice)
+		_talk_then = "menu"
+		var lines: Array = topic.get("lines", ["..."])
+		ui.play(lines if not lines.is_empty() else ["..."], menu_choices(npc))
+		return
 	ui = null
-	if conv_id != "":
-		GameState.mark_dialogue_seen(conv_id)
+	var st := station_choice(npc)
+	if (not st.is_empty() and choice == str(st["id"])) or (choice == "" and _talk_then == "station"):
+		_run_station(npc)
+
+
+func _run_station(npc: String) -> void:
 	match npc:
 		"katheryne":
 			open_records()
 		"lisa":
 			open_archives()
 		"amber":
-			if choice == "train":
-				go_training()
+			go_training()
 
 
 # --------------------------------------------------------------------------

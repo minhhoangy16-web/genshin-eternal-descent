@@ -1,5 +1,25 @@
 # Development Log
 
+## 2026-12-13 — Claude: Aether 3D rig, UI icons and portraits
+
+- Rigged the v4 Aether model directly in Blender with a script (24 bones including braid and cape), so the Mixamo step and its Adobe sign-in are no longer needed. Keyed an Idle and a Run cycle and rendered both in the five painted directions with a toon shader and outline: 80 frames in `assets/characters/aether/sheets_3d/`, same strip and JSON format as the painted strips, with per-frame hand anchors.
+- In a debug build, F7 → SPRITES then F8 swaps the 3D Idle/Run strips in (label "SPRITES 3D"); F8 again goes back. The painted strips stay the default. Pipeline, blend file and an 8-direction preview GIF are in `assets/characters/aether/source/model3d/rig/`.
+- New `Emblems` class: drawn emblems for the eight blessing givers and Duo (feather, geo crystal, flame, maple leaf, chili, raven, raindrop and blade, sprout, linked rings) replace the letter placeholders everywhere icons appear (doors, map, reward cards, shop, HUD). Fifteen category badges (Normal Attack, Dash, Reaction, Defense and so on) show on each reward card, coloured by element.
+- Reward cards have a glow band, corner brackets and rarity gems (1 to 4).
+- NPC portraits are redrawn: layered hair, anime-style eyes with each character's eye colour, collar and one accessory each (Venti's flowered cap, Lisa's witch hat, Amber's ribbon, Bennett's goggles, Furina's small top hat, Nahida's leaf clip and side tail, Zhongli's tassel, Katheryne's headpiece).
+- New art gallery scene `scenes/tests/icon_gallery.tscn` (run with `-- --save` to write `docs/icon_gallery.png`).
+- New QA checks for emblems, badges, portraits and the F8 3D strips. The full regression passed 448/448 (441 before) with no script errors or warnings.
+
+## 2026-12-13 — Claude: Interactive NPC dialogue
+
+- Venti, Katheryne, Lisa and Amber now have a topic menu. A pending story talk plays first and ends in the menu; with nothing pending, the NPC greets you and the menu opens right away. Each topic plays a short exchange in the same box and returns to the menu. Goodbye or Esc ends the talk.
+- Station functions stay one choice away: "Show me the records", "Open the archives" and "Take me to the training grounds". The first meetings still open the records and archives directly, and Amber still offers training, as before.
+- Topics use the same `when` conditions as talks. Conditions can now also check victories, chambers cleared, upgrade ranks, archive unlocks (by id, count or kind), real weapon unlocks, deaths and bosses maximums, and already-seen talks or topics. Asked topics are saved and new ones are marked "(new)". The menu shows at most four topics; asked ones make room when more are available.
+- New content in `data/dialogue/hub.json`: 18 conditional talks (4 Venti, 5 Katheryne, 5 Lisa, 4 Amber), 17 idle lines and 20 topics (5 per NPC). All original talk ids and lines are unchanged.
+- Encounter guests (Bennett, Furina, Nahida, Venti) have three openings each, picked with the run's rng, and say a short reaction above their heads after your choice. Choice ids and effects are unchanged.
+- The dialogue box can continue with new lines without closing (`play()`), supports up to nine numbered choices stacked above the panel, and has an optional Esc choice (`cancel_id`).
+- New QA section `_test_dialogue_topics()` (22 checks). The full regression passed 441/441 (419 before) with no script errors or warnings.
+
 ## 2026-11-22 — Codex: Sword charge hold, dash and transition polish
 
 - Added 100 frames across ten one-shot strips for sword charge hold and sword dash. The held pose blends on aim changes and the dash uses a trailing sword with a shorter visual transition.

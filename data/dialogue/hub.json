@@ -1,7 +1,8 @@
 {
  "venti": {
+  "bye": "Goodbye",
   "talks": [
-   {"id": "venti_intro", "when": {"runs_started_max": 0}, "lines": [
+   {"id": "venti_intro", "when": {"runs_started_max": 0}, "then": "close", "lines": [
     "Ehe~ Traveler! Over here, by the fountain!",
     "While you were away, something strange opened beneath the old ruins outside the city: a domain that keeps rebuilding itself.",
     "The wind blowing out of it smells of the Abyss. Every time someone breaks through a chamber, the walls simply... put themselves back together.",
@@ -16,39 +17,205 @@
     "Something deeper is still stirring down there. But look: the stones answered you on your way out.",
     "Geo resonance. Try it at the Domain Gate. The earth remembers you now."]},
    {"id": "venti_veteran", "when": {"runs_started_min": 5}, "lines": [
-    "Five descents! You're becoming a legend. I might even write a song about it... a short one."]}
+    "Five descents! You're becoming a legend. I might even write a song about it... a short one."]},
+   {"id": "venti_statue", "when": {"runs_started_min": 1, "upgrades_min": 3}, "lines": [
+    "Have you noticed? The flowers around the Statue keep multiplying.",
+    "Every bit of Starglitter you offer, it gives back as strength. Barbatos must really like you.",
+    "...Not that I'd know what he likes. Ehe."]},
+   {"id": "venti_hard_road", "when": {"deaths_min": 5}, "lines": [
+    "Five falls, and you still walk back to the Gate. That's the part the songs always skip.",
+    "The domain is counting on you to give up. Let's disappoint it, shall we?"]},
+   {"id": "venti_catalyst", "when": {"weapon": "catalyst"}, "lines": [
+    "Fifteen Swirls! The wind told me all about it. It was very excited.",
+    "A catalyst suits someone who listens to the elements. Give it a try at the Domain Gate."]},
+   {"id": "venti_victory", "when": {"runs_completed_min": 1}, "lines": [
+    "You walked out the far side of the domain! Mondstadt owes you a drink. Well, a juice. Fine, a drink for me.",
+    "But listen... the walls are already rebuilding. Whatever feeds that place hasn't been touched yet.",
+    "Until we find it, every victory is just one verse. A good verse, though!"]}
+  ],
+  "topics": [
+   {"id": "venti_t_domain", "text": "What is the Abyssal Domain?", "lines": [
+    "A domain is a pocket of the world folded in on itself. This one folds itself back up whenever it breaks.",
+    "It copies whatever it has seen: slimes, mages, even old swordsmen. Like a parrot that learned to bite.",
+    "Who taught it that? That's the verse I haven't written yet."]},
+   {"id": "venti_t_statue", "text": "Tell me about the Statue of the Seven", "lines": [
+    "The Statue remembers every descent you make, and Starglitter is how you remind it.",
+    "Offer some and it will make you sturdier, swifter, luckier... Very generous, for a statue.",
+    "It can even pick you back up once, if you buy its Grace. I hear the Archon insisted on that one."]},
+   {"id": "venti_t_givers", "text": "Who else is helping me down there?", "when": {"runs_started_min": 1}, "lines": [
+    "Old friends leave blessings in the chambers. Zhongli, Bennett, Kazuha... and me, of course!",
+    "Lisa can find more of them in her books: Xiangling, Fischl, Xingqiu, even little Nahida.",
+    "Mix our blessings well. Two friends who get along can make something neither could alone."]},
+   {"id": "venti_t_kenki", "text": "About Maguu Kenki...", "when": {"bosses_min": 1}, "lines": [
+    "The real Kenki was a wandering blade, long gone. The domain only borrowed his shape.",
+    "Which means it will borrow him again. Break his stance before he gets clever, and he falls much faster."]},
+   {"id": "venti_t_song", "text": "Play me a song", "lines": [
+    "Ahem! 'The Traveler went down, down, down... and came back up with a frown...'",
+    "'...then carried the Starglitter all over town!' Ehe. It needs work.",
+    "Come back after your next descent. I'll need new material."]}
   ],
   "idle": [
    ["The wind is gentle today. Perfect for a nap... or a descent."],
    ["Have you tried Swirling a Pyro Slime into a puddle? The steam is lovely. Well, for you."],
-   ["Ehe. Please don't tell Jean I'm here."]
+   ["Ehe. Please don't tell Jean I'm here."],
+   ["If you see any apples down there, don't eat them. I checked. They're copies."],
+   ["The Statue hums a little whenever you walk past. I think it likes you."],
+   ["A bard's job is to remember. Yours is to come back. Deal?"],
+   ["Did Lisa charge you extra again? Ehe, she does that."],
+   ["The lanterns burn brighter every time you descend. The city is watching, you know."]
   ]
  },
  "katheryne": {
+  "bye": "Thank you, Katheryne",
+  "station": {"text": "Show me the records"},
   "talks": [
-   {"id": "katheryne_intro", "when": {}, "lines": [
+   {"id": "katheryne_intro", "when": {}, "then": "station", "lines": [
     "Ad astra abyssosque! Welcome to the Adventurers' Guild, Traveler.",
-    "The Guild has registered the anomalous domain as an official commission. I'll keep your records here: every descent, every victory, every fall."]}
+    "The Guild has registered the anomalous domain as an official commission. I'll keep your records here: every descent, every victory, every fall."]},
+   {"id": "katheryne_first_report", "when": {"runs_started_min": 1}, "lines": [
+    "Traveler, your first descent has been entered into the Guild's records.",
+    "Every chamber cleared and every foe defeated is counted. You may review them whenever you wish."]},
+   {"id": "katheryne_fallen", "when": {"deaths_min": 3}, "lines": [
+    "The Guild has noted several returns marked 'fallen'. Please don't take it personally. It is only a record.",
+    "In my experience, the adventurers with the most falls on file are often the ones who succeed in the end."]},
+   {"id": "katheryne_kenki", "when": {"bosses_min": 1}, "lines": [
+    "Congratulations. The Guild has confirmed the defeat of the domain's guardian, designated 'Maguu Kenki'.",
+    "Your Starglitter reward has been recorded. However, the commission stays open while the domain keeps rebuilding."]},
+   {"id": "katheryne_arsenal", "when": {"weapons_min": 3}, "lines": [
+    "Your training records now show proficiency with three weapon types. Very impressive, Traveler.",
+    "The Guild encourages you to try each of them in the domain. Different chambers favour different styles."]},
+   {"id": "katheryne_tenth", "when": {"runs_started_min": 10}, "lines": [
+    "Ten descents registered. The Guild has updated your commission status to 'persistent'.",
+    "...That is a real category. I checked."]}
   ],
-  "idle": [["Ad astra abyssosque, Traveler. Your records are up to date."]]
+  "topics": [
+   {"id": "katheryne_t_commission", "text": "About the commission", "lines": [
+    "The commission is simple to describe: enter the domain beneath the ruins and learn what keeps it rebuilding.",
+    "It pays in Starglitter for every descent, whether you return victorious or not."]},
+   {"id": "katheryne_t_weapons", "text": "How do I earn new weapons?", "lines": [
+    "According to the Guild's training guidelines: clear five chambers to earn your claymore certification.",
+    "Defeat ten Hilichurl Shooters for the bow, and trigger fifteen Swirls for the catalyst.",
+    "The polearm is awarded to adventurers who complete a full descent."]},
+   {"id": "katheryne_t_starglitter", "text": "What is Starglitter for?", "lines": [
+    "Starglitter can be offered at the Statue of the Seven in exchange for permanent blessings.",
+    "Miss Lisa also accepts it for access to her archives. I'm told her prices are... firm."]},
+   {"id": "katheryne_t_encounters", "text": "Who else has entered the domain?", "when": {"runs_started_min": 1}, "lines": [
+    "Several adventurers have reported entering the domain on their own. The Guild cannot stop them.",
+    "Mr. Bennett, Miss Furina, Lady Nahida... and one bard who did not register at all.",
+    "If you meet them in the third chamber, listen to their offers carefully. They tend to come with conditions."]},
+   {"id": "katheryne_t_kenki", "text": "The guardian's bounty", "when": {"bosses_min": 1}, "lines": [
+    "Records show the guardian of the final chamber returns every time the domain rebuilds.",
+    "The Guild recommends striking when its stance breaks. A staggered opponent takes far more damage."]}
+  ],
+  "idle": [
+   ["Ad astra abyssosque, Traveler. Your records are up to date."],
+   ["Please report any unusual findings in the domain to the Guild."],
+   ["The Guild thanks you for your continued service, Traveler."],
+   ["Your records have been updated. Would you like to review them?"],
+   ["To the stars, and the abyss beneath. The Guild's motto has never felt more literal."]
+  ]
  },
  "lisa": {
+  "bye": "See you later, Lisa",
+  "station": {"text": "Open the archives"},
   "talks": [
-   {"id": "lisa_intro", "when": {}, "lines": [
+   {"id": "lisa_intro", "when": {}, "then": "station", "lines": [
     "Oh my, a visitor to my little reading corner? How cute.",
     "I've been studying the energy that leaks out of that domain. With enough Starglitter I can translate what it hides: new allies, old artifacts... even elements.",
     "Knowledge isn't free, darling. But I'll give you a fair price."]},
    {"id": "lisa_geo", "when": {"unlock": "element_geo"}, "lines": [
-    "I felt that, you know: the earth humming when you came back. Geo resonance suits you, cutie."]}
+    "I felt that, you know: the earth humming when you came back. Geo resonance suits you, cutie."]},
+   {"id": "lisa_first_unlock", "when": {"unlocks_min": 1}, "lines": [
+    "There. The first page is translated, and the domain is a little less mysterious.",
+    "Don't look so surprised, darling. I said knowledge has a price, not that it isn't worth paying."]},
+   {"id": "lisa_fischl", "when": {"unlock": "giver_fischl"}, "lines": [
+    "So the young lady with the raven will be appearing in your chambers now. How dramatic.",
+    "Oz is the sensible one, if you ask me. Do listen to him."]},
+   {"id": "lisa_nahida", "when": {"unlock": "giver_nahida"}, "lines": [
+    "Dendro notes, written by someone who clearly reads more than I do. I'm almost jealous.",
+    "Grow a little Bloom, then set it alight or charge it with lightning. The results are... educational."]},
+   {"id": "lisa_artifacts", "when": {"unlock_kind": "artifact"}, "lines": [
+    "An artifact set, recovered from the archives. The domain copies those too, you know. Imitation relics.",
+    "They work all the same. Look for them in treasure vaults and shops."]},
+   {"id": "lisa_catalyst", "when": {"weapon": "catalyst"}, "lines": [
+    "A catalyst? Now you're speaking my language, cutie.",
+    "Catalysts reward a calm mind. Don't rush your spells, and let the elements come to you."]}
   ],
-  "idle": [["Take your time. The archives aren't going anywhere."], ["Do keep the noise down... unless it's thunder."]]
+  "topics": [
+   {"id": "lisa_t_archives", "text": "What's in the archives?", "lines": [
+    "Translations of what the domain hides: allies who can leave blessings, artifact sets, old resonances.",
+    "Each unlock costs Starglitter. Once it's yours, it stays yours, descent after descent."]},
+   {"id": "lisa_t_reactions", "text": "Teach me about elemental reactions", "lines": [
+    "Elements dislike being alone. Put two of them together and they react.",
+    "Hydro and Pyro make Vaporize. Electro and Hydro, Electro-Charged. Anemo spreads whatever it touches: Swirl.",
+    "The chambers are full of puddles and embers. Use them, cutie. That's what they're there for."]},
+   {"id": "lisa_t_givers", "text": "Which allies could the archives find?", "lines": [
+    "Xiangling's recipes, Fischl's grimoire, Xingqiu's novel, Nahida's notes. Each one leads to a new ally.",
+    "Once unlocked, they may appear on the domain's map with blessings of their own element."]},
+   {"id": "lisa_t_domain", "text": "What does the domain's energy tell you?", "when": {"runs_started_min": 1}, "lines": [
+    "It's built from memories: borrowed rooms, borrowed monsters, borrowed swordsmen.",
+    "Underneath it, though, something isn't borrowed at all. The Abyss, I'd wager.",
+    "Bring me enough Starglitter and I might read a little deeper. Ufufu."]},
+   {"id": "lisa_t_geo", "text": "About the Geo resonance", "when": {"unlock": "element_geo"}, "lines": [
+    "Geo is stubborn, like a certain consultant from Liyue. It builds things that stay put.",
+    "Starfell Sword leaves a stone construct behind. Enemies can't walk through it, and neither can you.",
+    "Wake of Earth shatters those constructs. Plan accordingly, darling."]}
+  ],
+  "idle": [
+   ["Take your time. The archives aren't going anywhere."],
+   ["Do keep the noise down... unless it's thunder."],
+   ["Mm... five more minutes, then I'll be properly awake."],
+   ["Return your books on time, darling. I'd hate for you to find out what happens."],
+   ["Tea? No? More for me, then."],
+   ["The domain's energy smells faintly of ozone today. How interesting."]
+  ]
  },
  "amber": {
+  "bye": "See you around, Amber",
+  "station": {"text": "Take me to the training grounds"},
   "talks": [
-   {"id": "amber_intro", "when": {}, "lines": [
+   {"id": "amber_intro", "when": {}, "then": "offer", "lines": [
     "Outrider Amber, reporting! You're the one going into that domain, right?",
-    "Want to warm up first? The training grounds are right here: three waves, no pressure, no Starglitter!"]}
+    "Want to warm up first? The training grounds are right here: three waves, no pressure, no Starglitter!"]},
+   {"id": "amber_first_fall", "when": {"deaths_min": 1}, "lines": [
+    "Hey, you're back! Venti said you got... um, carried home by the wind?",
+    "Don't worry! Every Outrider gets knocked down. The trick is getting back up faster than the other guy.",
+    "The training grounds are always open if you want to practise dodging!"]},
+   {"id": "amber_bow", "when": {"weapon": "bow"}, "lines": [
+    "You've got a bow now?! Finally, someone who appreciates proper weapons!",
+    "Aim steady, keep your distance, and don't let the Hilichurls get close. Outrider rules!"]},
+   {"id": "amber_regular", "when": {"runs_started_min": 3}, "lines": [
+    "Three descents already! You're turning into a real regular down there.",
+    "Just promise me you'll stretch first. An Outrider never skips the warm-up!"]},
+   {"id": "amber_kenki", "when": {"bosses_min": 1}, "lines": [
+    "You beat the guardian down there? That's amazing! I'm telling everyone!",
+    "...Actually, I already told everyone. Sorry!"]}
   ],
-  "idle": [["Baron Bunny is ready when you are!"], ["Practice makes perfect! Well... practice makes better."]]
+  "topics": [
+   {"id": "amber_t_training", "text": "What are the training grounds?", "lines": [
+    "It's a safe arena outside the domain. Three waves of enemies, and then you're done!",
+    "No Starglitter, no risk. Perfect for trying a new weapon before a real descent."]},
+   {"id": "amber_t_tips", "text": "Any combat tips?", "lines": [
+    "Dash through attacks! For a split second, nothing can touch you.",
+    "Hold your attack for a charged strike, and save your Burst for when they crowd you.",
+    "And watch the ground. If something starts glowing under your feet, move!"]},
+   {"id": "amber_t_baron", "text": "Tell me about Baron Bunny", "lines": [
+    "Baron Bunny is my loyal partner. He draws their attention, and then he... explodes. Bravely!",
+    "Grandpa taught me how to make him. Every Outrider needs a friend who never panics."]},
+   {"id": "amber_t_hazards", "text": "What are those hazards in the chambers?", "when": {"chambers_min": 1}, "lines": [
+    "Puddles, embers, frost, sparks... the domain loves leaving surprises lying around.",
+    "But they hurt enemies too! Knock a slime into the right puddle and boom. Well, sizzle."]},
+   {"id": "amber_t_kenki", "text": "How do I beat the swordsman at the end?", "when": {"chambers_min": 8, "bosses_max": 0}, "lines": [
+    "The masked swordsman? Scouts say he gets faster and splits into echoes when he's angry.",
+    "Keep moving, hit him hard when he stumbles, and don't get greedy. You've got this!"]}
+  ],
+  "idle": [
+   ["Baron Bunny is ready when you are!"],
+   ["Practice makes perfect! Well... practice makes better."],
+   ["Baron Bunny has survived forty-two explosions. He's a professional."],
+   ["Gliding tip: never look down! ...Wait, there's no gliding in the domain. Never mind."],
+   ["The training dummies won't fight back. Probably!"],
+   ["Outrider Amber, still on patrol!"]
+  ]
  }
 }

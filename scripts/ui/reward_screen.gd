@@ -64,6 +64,7 @@ func _make_card(i: int, offer: Dictionary) -> Button:
 	b.add_theme_stylebox_override("hover", UiStyle.box(Color(0.09, 0.13, 0.18, 0.98), rcol, 4, 12))
 	b.add_theme_stylebox_override("pressed", UiStyle.box(Color(0.05, 0.1, 0.12, 0.98), UiStyle.TEAL, 4, 12))
 	b.pressed.connect(_choose.bind(i))
+	b.draw.connect(_draw_card_frame.bind(b, rcol, rarity, entry))
 	b.mouse_entered.connect(Audio.play.bind("hover", -12.0, 0.05))
 
 	var v := VBoxContainer.new()
@@ -103,6 +104,33 @@ func _make_card(i: int, offer: Dictionary) -> Button:
 	return b
 
 
+## Card decoration: glow band, corner brackets and rarity gems.
+func _draw_card_frame(ci: Control, col: Color, rarity: int, entry: Dictionary) -> void:
+	var sz := ci.size
+	for k in 6:
+		var t := float(k) / 6.0
+		ci.draw_rect(Rect2(Vector2(6, 6 + t * 120.0), Vector2(sz.x - 12, 21)), Color(col.r, col.g, col.b, 0.1 * (1.0 - t)))
+	var arm := 34.0
+	var w := 3.0
+	for cv in [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)]:
+		var corner: Vector2 = cv
+		var p := Vector2(10 + corner.x * (sz.x - 20), 10 + corner.y * (sz.y - 20))
+		var dx := 1.0 - 2.0 * corner.x
+		var dy := 1.0 - 2.0 * corner.y
+		ci.draw_line(p, p + Vector2(arm * dx, 0), col, w)
+		ci.draw_line(p, p + Vector2(0, arm * dy), col, w)
+		ci.draw_circle(p + Vector2(7 * dx, 7 * dy), 3.0, col)
+	var gems := 1
+	if not str(entry.get("provider", "")) in ["weapon", "artifact", "duo"]:
+		gems = clampi(rarity, 0, 3) + 1
+	var y := sz.y - 22.0
+	for g in gems:
+		var x := sz.x * 0.5 + (float(g) - float(gems - 1) * 0.5) * 22.0
+		var pts := PackedVector2Array([Vector2(x, y - 8), Vector2(x + 6, y), Vector2(x, y + 8), Vector2(x - 6, y)])
+		ci.draw_colored_polygon(pts, col)
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(x, y - 4), Vector2(x + 3, y), Vector2(x, y + 1), Vector2(x - 3, y)]), col.lightened(0.6))
+
+
 func _draw_emblem(ci: Control, kind: String, provider_id: String) -> void:
 	var c := ci.size * 0.5
 	if kind == "blessing":
@@ -121,6 +149,10 @@ func _draw_card_icon(ci: Control, entry: Dictionary) -> void:
 			RewardIcons.draw_reward_icon(ci, c, "artifact", "", 40.0)
 		_:
 			RewardIcons.draw_reward_icon(ci, c, "blessing", prov, 40.0)
+	var cat := str(entry.get("category", ""))
+	if Emblems.CATEGORY_ICONS.has(cat):
+		var col := BoonDB.rarity_color(entry, 0) if prov in ["weapon", "artifact", "duo"] else Emblems.element_color(str(entry.get("element", "")))
+		Emblems.draw_category_badge(ci, c + Vector2(62, 22), cat, 17.0, col, str(entry.get("element", "")))
 
 
 func _unhandled_input(event: InputEvent) -> void:

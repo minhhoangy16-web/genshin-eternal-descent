@@ -2,8 +2,11 @@ extends CanvasLayer
 ## Dialogue box: portrait, name, typewriter text over several lines, and
 ## optional reply choices at the end.
 ##   E / Space / Enter / click  next line (or finish the current one)
-##   1 / 2 / 3 or click         pick a choice
-## Emits finished(choice_id) — "" when there were no choices.
+##   1 .. 9 or click            pick a choice
+##   Esc                        picks cancel_id, when one is set
+## Emits finished(choice_id) — "" when there were no choices. A listener may
+## call play() from that signal to continue in the same box (topic menus);
+## otherwise the box closes.
 
 signal finished(choice_id: String)
 
@@ -12,6 +15,8 @@ const CHARS_PER_SEC := 70.0
 var npc_id := ""
 var lines: Array = []
 var choices: Array = []  # [{"id": "...", "text": "..."}]
+## Choice picked by Esc ("" = Esc does nothing here).
+var cancel_id := ""
 var line_index := 0
 var _shown := 0.0
 var _portrait: Control
@@ -49,15 +54,31 @@ func setup(id: String, new_lines: Array, new_choices: Array = []) -> void:
 	_text.size = Vector2(1100, 150)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_text)
-	_hint = UiStyle.label("[E]  continue", 18, Color(0.7, 0.75, 0.82), 3)
-	_hint.position = Vector2(1460, 980)
+	_hint = UiStyle.label("", 18, Color(0.7, 0.75, 0.82), 3)
+	_hint.position = Vector2(1040, 980)
+	_hint.size = Vector2(600, 24)
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(_hint)
+	_new_choice_box()
+	_show_line(0)
+
+
+## Continues in the same box with new lines and choices (used by topic menus).
+func play(new_lines: Array, new_choices: Array = []) -> void:
+	lines = new_lines if not new_lines.is_empty() else ["..."]
+	choices = new_choices
+	_done = false
+	_choice_box.queue_free()
+	_new_choice_box()
+	_show_line(0)
+
+
+func _new_choice_box() -> void:
 	_choice_box = VBoxContainer.new()
-	_choice_box.position = Vector2(530, 520)
 	_choice_box.add_theme_constant_override("separation", 10)
 	_choice_box.visible = false
 	add_child(_choice_box)
-	_show_line(0)
+	_hint.text = "[E]  continue" + ("   ·   [Esc]  leave" if cancel_id != "" else "")
 
 
 func current_text() -> String:
@@ -103,7 +124,10 @@ func advance() -> void:
 
 func _show_choices() -> void:
 	_choice_box.visible = true
-	_hint.text = "[1] [2] [3]  choose"
+	_hint.text = "[1-%d]  choose" % choices.size() + ("   ·   [Esc]  leave" if cancel_id != "" else "")
+	# The list grows upwards from just above the panel.
+	var n := choices.size()
+	_choice_box.position = Vector2(530, 706.0 - float(n * 56 + maxi(n - 1, 0) * 10))
 	for i in choices.size():
 		var c: Dictionary = choices[i]
 		var b := UiStyle.button("%d.  %s" % [i + 1, str(c["text"])], choose.bind(str(c["id"])), Vector2(1080, 56))
@@ -122,11 +146,16 @@ func _finish(choice_id: String) -> void:
 	_done = true
 	Audio.play("click", -6.0)
 	finished.emit(choice_id)
-	queue_free()
+	if _done:  # nobody continued the conversation with play()
+		queue_free()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _done:
+		return
+	if cancel_id != "" and event.is_action_pressed("pause"):
+		get_viewport().set_input_as_handled()
+		choose(cancel_id)
 		return
 	if _choice_box.visible:
 		var key := event as InputEventKey

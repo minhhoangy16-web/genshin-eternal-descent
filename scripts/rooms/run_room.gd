@@ -41,24 +41,52 @@ const HazardScript := preload("res://scripts/rooms/hazard.gd")
 const RunSummaryScript := preload("res://scripts/ui/run_summary.gd")
 const DialogueScript := preload("res://scripts/ui/dialogue_box.gd")
 
-## NPC encounters (event chambers): lines + two choices each.
+## NPC encounters (event chambers): opening lines + two choices each.
+## "variants" are alternative openings (one set is picked with the run's
+## rng, so repeat encounters vary); "reactions" is a short line the guest
+## says after each choice. Choice ids and effects are fixed (see
+## _on_event_choice).
 const EVENTS := {
 	"bennett": {"lines": ["Whoa, Traveler! Careful, this place keeps rearranging itself...",
 		"I found a shortcut through the unstable part. Super risky. Wanna try? My luck can't be THAT bad... right?"],
+		"variants": [
+			["Traveler! Fancy meeting you here. Don't mind the scorch marks, that's normal for me.",
+				"There's a crack in the wall that leads somewhere deeper. Could be a shortcut, could be a trap. Want to find out together?"],
+			["Oh, hey! I got lost three times, but I think I finally found something good!",
+				"A shortcut through the collapsing part of the domain. It'll sting a bit... but the treasure could be great!"]],
 		"choices": [{"id": "risk", "text": "Take the shortcut (lose 25% of current HP, choose an Epic+ blessing)"},
-			{"id": "safe", "text": "Patch up together instead (heal 25% Max HP)"}]},
+			{"id": "safe", "text": "Patch up together instead (heal 25% Max HP)"}],
+		"reactions": {"risk": "See? My luck is turning!", "safe": "Bandages for everyone!"}},
 	"furina": {"lines": ["Ah! An audience at last. How fitting.",
 		"I propose a wager, a performance worthy of the stage! Fortune favours the bold... usually."],
+		"variants": [
+			["Silence, please! The star of the stage has arrived. ...Oh. It's only you, Traveler.",
+				"No matter! Every great performance needs a gamble. Stake your Mora and let fate write the ending!"],
+			["Do you hear that? Applause! ...Or perhaps the walls rebuilding. Either way, it's for me.",
+				"Let us raise the stakes, Traveler! A wager, with your Mora in the leading role!"]],
 		"choices": [{"id": "wager", "text": "Accept the wager (50%: double your Mora, 50%: lose half of it)"},
-			{"id": "applause", "text": "Politely applaud (heal 15% Max HP)"}]},
+			{"id": "applause", "text": "Politely applaud (heal 15% Max HP)"}],
+		"reactions": {"wager": "Bravo! Such drama!", "applause": "Finally, some appreciation!"}},
 	"nahida": {"lines": ["Hello, Traveler. I have been listening to this domain's dreams.",
 		"It rebuilds itself from memories of battle. Knowledge is a kind of strength. Which would you like?"],
+		"variants": [
+			["Ah, Traveler. I hoped our paths would cross in here.",
+				"This domain dreams the same battles again and again. I could help you read them, or plant something for later."],
+			["Shh... listen. The walls are remembering something.",
+				"Every chamber here is the memory of a fight. Shall I share what I have learned, or give you a seed to grow?"]],
 		"choices": [{"id": "knowledge", "text": "Learn its patterns (+15% reaction damage this descent)"},
-			{"id": "seed", "text": "Take a seed of wisdom (a Rare+ blessing from a random giver)"}]},
+			{"id": "seed", "text": "Take a seed of wisdom (a Rare+ blessing from a random giver)"}],
+		"reactions": {"knowledge": "Knowledge suits you.", "seed": "Let it grow in your own way."}},
 	"venti": {"lines": ["Ehe! Fancy meeting you all the way down here.",
 		"The winds are restless in this place... How about a song before you go on?"],
+		"variants": [
+			["Ehe~ Surprised? The wind goes everywhere, even down here.",
+				"You look tired. A song might help... or perhaps a stronger breeze?"],
+			["Oh! Traveler! I was just... exploring. Definitely not hiding from Jean.",
+				"Since you're here, let me lend a hand. Music or wind, your pick!"]],
 		"choices": [{"id": "song", "text": "Request a ballad (heal 35% Max HP)"},
-			{"id": "wind", "text": "Ask for a gale (a Rare+ Venti blessing)"}]},
+			{"id": "wind", "text": "Ask for a gale (a Rare+ Venti blessing)"}],
+		"reactions": {"song": "Ehe~ Feeling better?", "wind": "May the wind guide you!"}},
 }
 
 var run = null
@@ -458,21 +486,57 @@ func use(it) -> void:
 
 ## Event chamber: dialogue, then the chosen effect, then the doors open.
 var event_box = null
+var event_lines: Array = []  # the opening picked for the current encounter
+var last_event_reaction := ""
+
+
+## Every opening an encounter guest can use (the first is the original).
+static func event_line_sets(npc: String) -> Array:
+	var ev: Dictionary = EVENTS.get(npc, EVENTS["venti"])
+	var sets: Array = [ev["lines"]]
+	sets.append_array(ev.get("variants", []))
+	return sets
 
 
 func start_event(npc: String) -> void:
 	var ev: Dictionary = EVENTS.get(npc, EVENTS["venti"])
+	var sets := event_line_sets(npc)
+	event_lines = sets[run.rng.randi() % sets.size()]
 	event_box = DialogueScript.new()
 	add_child(event_box)
-	event_box.setup(npc, ev["lines"], ev["choices"])
+	event_box.setup(npc, event_lines, ev["choices"])
 	event_box.finished.connect(_on_event_choice.bind(npc))
 	player.input_locked = true
+
+
+## A short line floats above the guest after a choice.
+func _event_reaction(npc: String, choice: String) -> void:
+	var ev: Dictionary = EVENTS.get(npc, EVENTS["venti"])
+	last_event_reaction = str((ev.get("reactions", {}) as Dictionary).get(choice, ""))
+	if last_event_reaction == "":
+		return
+	var pos: Vector2 = player.global_position
+	for it in interactables:
+		if is_instance_valid(it) and str(it.kind) == "npc":
+			pos = it.global_position
+	var info := NpcArt.info(npc)
+	var l := UiStyle.label(last_event_reaction, 24, info["accent"], 6)
+	l.z_index = 70
+	l.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(l)
+	l.reset_size()
+	l.global_position = pos + Vector2(-l.size.x * 0.5, -170.0)
+	var tw := l.create_tween()
+	tw.tween_interval(2.2)
+	tw.tween_property(l, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(l.queue_free)
 
 
 func _on_event_choice(choice: String, npc: String) -> void:
 	event_box = null
 	player.input_locked = false
 	run.events_seen.append("%s:%s" % [npc, choice])
+	_event_reaction(npc, choice)
 	var max_hp: float = run.stats.max_hp
 	match choice:
 		"risk":
