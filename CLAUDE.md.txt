@@ -1,0 +1,15 @@
+Before proceeding to the next milestone, perform a complete quality assurance review of the current build.
+
+Act as a dedicated QA engineer.
+
+1. Test every implemented feature.
+2. Identify broken mechanics and inconsistencies.
+3. Check for script errors and missing resources.
+4. Verify that existing features still work.
+5. Fix all critical bugs.
+6. Confirm that the project can still launch successfully.
+7. Update the development log and feature checklist.
+
+Do not begin the next milestone until the current build is stable.
+
+Remember that I am a non-programmer. Perform all fixes directly in the project files whenever possible.

@@ -1,0 +1,144 @@
+{
+  "anim": "thrust",
+  "dir": "s",
+  "fps": 48,
+  "loop": false,
+  "frame_size": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    236
+  ],
+  "frames": [
+    {
+      "hand": [
+        91.0,
+        146.0
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        95.89,
+        143.53
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        100.15,
+        144.9
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        99.01,
+        142.72
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        98.6,
+        138.46
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        98.73,
+        135.24
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        98.91,
+        133.5
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        98.99,
+        132.87
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        99.0,
+        132.78
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        99.0,
+        132.78
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        98.99,
+        132.79
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        98.13,
+        133.31
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        96.23,
+        135.32
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        93.91,
+        139.24
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        91.87,
+        143.77
+      ],
+      "weapon_behind": false,
+      "impact": false
+    },
+    {
+      "hand": [
+        91.0,
+        146.0
+      ],
+      "weapon_behind": false,
+      "impact": false
+    }
+  ]
+}

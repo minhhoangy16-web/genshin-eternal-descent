@@ -1,0 +1,112 @@
+{
+  "anim": "sword_charge_hold",
+  "dir": "ne",
+  "fps": 48,
+  "loop": false,
+  "frame_size": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    236
+  ],
+  "frames": [
+    {
+      "hand": [
+        142.0,
+        157.7
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        141.43,
+        156.67
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        139.86,
+        153.89
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        137.44,
+        149.87
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        134.35,
+        145.14
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        130.76,
+        140.17
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        126.89,
+        135.37
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        123.01,
+        131.05
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        119.39,
+        127.45
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        116.38,
+        124.72
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        114.33,
+        122.99
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        113.57,
+        122.38
+      ],
+      "weapon_behind": true,
+      "impact": false
+    }
+  ]
+}

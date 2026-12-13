@@ -1,0 +1,80 @@
+{
+  "anim": "sword_dash",
+  "dir": "ne",
+  "fps": 48,
+  "loop": false,
+  "frame_size": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    236
+  ],
+  "frames": [
+    {
+      "hand": [
+        135.66,
+        150.05
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        131.49,
+        142.96
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        129.29,
+        137.25
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        128.52,
+        134.07
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        128.52,
+        134.07
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        129.29,
+        137.25
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        131.49,
+        142.96
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        135.66,
+        150.05
+      ],
+      "weapon_behind": true,
+      "impact": false
+    }
+  ]
+}

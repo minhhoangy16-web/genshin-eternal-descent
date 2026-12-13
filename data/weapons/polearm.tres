@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapons/weapon_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://scripts/combat/weapons/polearm_behavior.gd" id="2_behavior"]
+
+[resource]
+script = ExtResource("1_data")
+weapon_id = "polearm"
+weapon_name = "Polearm"
+weapon_type = 2
+type_label = "Polearm · Precision weapon"
+description = "A Favonius spear. Strike first from far away, keep enemies at the tip and pierce through their guard."
+normal_attack_desc = "A fast 5-hit combo: two long thrusts, a sweep, a 3-hit elemental flurry and a lunging finisher."
+charged_attack_desc = "Lunge forward (briefly invulnerable), piercing every enemy along the path, and fire a wind lance."
+special_desc = "Excellent speed and reach, +12% Crit Rate, great against single targets and bosses. Narrow hits — weaker against crowds. The flurry applies the Traveler's element."
+base_damage = 1.0
+attack_speed = 1.0
+attack_range = 1.0
+crit_rate_bonus = 0.12
+shield_damage_mult = 1.0
+super_armor = false
+charge_time = 0.3
+rating_damage = 3
+rating_speed = 5
+rating_range = 5
+combo = [{"shape": "line", "mult": 0.75, "range": 165.0, "width": 34.0, "time": 0.24, "hit_at": 0.07, "lunge": 200.0, "kb": 150.0, "thrust": 30.0, "stagger": 0.4, "shake": 0.08, "hitstop": 0.035, "trail": "line"}, {"shape": "line", "mult": 0.8, "range": 165.0, "width": 34.0, "time": 0.24, "hit_at": 0.07, "lunge": 200.0, "kb": 150.0, "thrust": 30.0, "stagger": 0.4, "shake": 0.08, "hitstop": 0.035, "trail": "line"}, {"shape": "arc", "mult": 0.85, "range": 140.0, "arc": 2.4, "time": 0.28, "hit_at": 0.09, "lunge": 160.0, "kb": 220.0, "from": -1.3, "to": 1.3, "stagger": 0.5, "shake": 0.1, "trail": "arc"}, {"shape": "line", "mult": 0.45, "range": 160.0, "width": 34.0, "time": 0.32, "hits": [0.05, 0.11, 0.17], "chain": 0.7, "lunge": 120.0, "kb": 80.0, "thrust": 26.0, "stagger": 0.3, "shake": 0.05, "hitstop": 0.02, "energy": 0.8, "element": true, "trail": "line"}, {"shape": "line", "mult": 1.25, "range": 190.0, "width": 40.0, "time": 0.36, "hit_at": 0.1, "lunge": 340.0, "kb": 320.0, "thrust": 38.0, "stagger": 0.8, "shake": 0.18, "hitstop": 0.06, "trail": "line", "sound": "swing_heavy"}]
+charged = {"mode": "release", "shape": "line", "mult": 2.0, "range": 120.0, "width": 56.0, "time": 0.42, "dash_time": 0.18, "dash_speed": 1400.0, "kb": 300.0, "stagger": 1.0, "energy": 2.5, "lance_mult": 0.8, "lance_speed": 1100.0, "lance_life": 0.3, "sound": "swing_heavy"}
+behavior = ExtResource("2_behavior")
+art = "polearm"
+accent_color = Color(0.85, 0.35, 0.3, 1)
+implemented = true
+unlocked_by_default = false
+unlock_requirement = "Complete a full descent — defeat the Guardian chamber."

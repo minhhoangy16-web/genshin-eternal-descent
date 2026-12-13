@@ -1,0 +1,421 @@
+QA run 2026-11-21T16:19:01
+PASS  Settings save and load
+PASS  Corrupted settings file handled gracefully
+PASS  Main menu builds its UI
+PASS  Arena spawns the Traveler
+PASS  Camera exists
+PASS  HUD exists
+PASS  Effects layer exists
+PASS  Traveler starts at full HP (100)
+PASS  WASD moves the Traveler (moved 92 px)
+PASS  Traveler stops when keys are released
+PASS  Normal attack damages an enemy (23 dmg)
+PASS  Hits generate energy
+PASS  4-hit combo chains to the finisher (reached hit 4)
+PASS  Traveler returns to idle after the combo
+PASS  Holding attack enters the charge state
+PASS  Charged attack damages an enemy (75 dmg)
+PASS  Traveler recovers after the charged attack
+PASS  Space starts a dash
+PASS  Dash grants i-frames
+PASS  Damage is ignored during a dash
+PASS  Dash passes through enemies
+PASS  Dash ends and collisions are restored
+PASS  Dash cooldown runs
+PASS  Traveler takes damage outside a dash
+PASS  Post-hit invulnerability prevents instant re-hits
+PASS  Healing is capped at max HP
+PASS  Right click casts Palm Vortex
+PASS  Elemental Skill goes on cooldown
+PASS  Palm Vortex pulls enemies in (70 → 14 px)
+PASS  Palm Vortex deals Anemo damage
+PASS  Palm Vortex bursts and cleans itself up
+PASS  Swirl spreads Pyro to a nearby enemy
+PASS  Swirl damages nearby enemies
+PASS  Palm Vortex absorbs the swirled element
+PASS  Applying an element to a clean target creates an aura, no reaction
+PASS  Hydro + Pyro resolves to Vaporize
+PASS  Abyss Mage shield is immune to Pyro
+PASS  Anemo deals 1.6x to the Pyro shield (16.0 lost)
+PASS  Shield protects HP
+PASS  Breaking the shield stuns the mage
+PASS  Mage takes HP damage once the shield is gone
+PASS  Enemy death removes it from combat
+PASS  Dead enemy is removed after its death animation
+PASS  Burst cannot be used without full energy
+PASS  Q casts Gust Surge with full energy
+PASS  Burst consumes all energy
+PASS  Gust Surge damages enemies
+PASS  Gust Surge expires and cleans itself up
+PASS  Enemy bolt damages the Traveler
+PASS  Bolt disappears on hit
+PASS  Bolt breaks on the arena wall
+PASS  Hilichurls telegraph (wind up) before attacking
+PASS  At most 2 enemies attack at the same time (saw 2)
+PASS  Hilichurl smash damages the Traveler
+PASS  Hilichurl Shooter fires bolts that can hit
+PASS  Esc opens the pause menu
+PASS  Esc again resumes the game
+PASS  Wave 1 spawns 4 enemies (alive 4)
+PASS  Clearing wave 1 starts wave 2
+PASS  Clearing wave 2 starts wave 3
+PASS  Clearing all 3 waves wins the chamber
+PASS  Kills are counted (15)
+PASS  Training arena clears do not unlock Claymore/Polearm
+PASS  Victory screen appears and pauses the game (after 0.0s)
+PASS  Weapon data loads: sword
+PASS  Sword has behaviour, combo and charged attack
+PASS  Weapon data loads: claymore
+PASS  Claymore has behaviour, combo and charged attack
+PASS  Weapon data loads: polearm
+PASS  Polearm has behaviour, combo and charged attack
+PASS  Weapon data loads: bow
+PASS  Bow has behaviour, combo and charged attack
+PASS  Weapon data loads: catalyst
+PASS  Catalyst has behaviour, combo and charged attack
+PASS  Sword is unlocked from the start
+PASS  All 5 weapons are implemented
+PASS  Sword: equips correctly
+PASS  Sword: full 4-hit combo chains (reached 4)
+PASS  Sword: combo damages enemies (128 dmg)
+PASS  Sword: returns to idle after the combo
+PASS  Sword: holding attack charges
+PASS  Sword: charged attack releases an elemental projectile
+PASS  Sword: charged attack damages (72 dmg)
+PASS  Sword: recovers after the charged attack
+PASS  Sword: collisions restored after attacks
+PASS  Claymore: equips correctly
+PASS  Claymore: full 4-hit combo chains (reached 4)
+PASS  Claymore: combo damages enemies (191 dmg)
+PASS  Claymore: returns to idle after the combo
+PASS  Claymore: holding attack spins (charged state)
+PASS  Claymore: spin hits repeatedly (34 dmg)
+PASS  Claymore: super armor — getting hit does not interrupt the spin
+PASS  Claymore: release ends with the slam and recovers
+PASS  Claymore: collisions restored after attacks
+PASS  Claymore deals 1.75x shield damage (17.5)
+PASS  Polearm: equips correctly
+PASS  Polearm: full 5-hit combo chains (reached 5)
+PASS  Polearm: combo damages enemies (110 dmg)
+PASS  Polearm: returns to idle after the combo
+PASS  Polearm: holding attack charges
+PASS  Polearm: charged lunge moves Aether forward (278 px)
+PASS  Polearm: charged attack releases an elemental projectile
+PASS  Polearm: charged attack damages (44 dmg)
+PASS  Polearm: recovers after the charged attack
+PASS  Polearm: collisions restored after attacks
+PASS  Bow: equips correctly
+PASS  Bow: full 4-hit combo chains (reached 4)
+PASS  Bow: combo damages enemies (61 dmg)
+PASS  Bow: returns to idle after the combo
+PASS  Bow: holding attack charges
+PASS  Bow: charged attack releases an elemental projectile
+PASS  Bow: charged attack damages (30 dmg)
+PASS  Bow: recovers after the charged attack
+PASS  Bow: collisions restored after attacks
+PASS  Bow: arrow hits an enemy 400 px away and 7° off the cursor (aim assist)
+PASS  Bow: Aether keeps moving while shooting (138 px)
+PASS  Bow: charge level rises gradually
+PASS  Bow: holding reaches full charge (Lv2)
+PASS  Bow: fully charged arrow pierces through several enemies
+PASS  Bow: elemental arrow bursts and damages nearby enemies
+PASS  Bow: elemental arrow triggers Swirl (Pyro spread to a neighbour)
+PASS  Bow: recovers after the aimed shot
+PASS  Bow: arrows break on the arena wall
+PASS  Catalyst: equips correctly
+PASS  Catalyst: full 4-hit combo chains (reached 4)
+PASS  Catalyst: combo damages enemies (102 dmg)
+PASS  Catalyst: returns to idle after the combo
+PASS  Catalyst: holding attack charges
+PASS  Catalyst: charged attack damages (92 dmg)
+PASS  Catalyst: recovers after the charged attack
+PASS  Catalyst: collisions restored after attacks
+PASS  Catalyst: orbs home in on an enemy 25° off the cursor
+PASS  Catalyst: orbs apply Anemo and trigger Swirl
+PASS  Catalyst: Attunement absorbs the swirled element
+PASS  Catalyst: attuned orbs carry an extra Pyro hit
+PASS  Catalyst: the field grows to full size while charging (140 px)
+PASS  Catalyst: detonation damages every enemy in the field
+PASS  Catalyst: detonation pulls enemies toward the centre
+PASS  Catalyst: recovers after the charged attack
+PASS  Locked Claymore cannot be equipped without the prototype unlock
+PASS  Selecting a locked weapon falls back to the Sword
+PASS  4 chambers are not enough for the Claymore
+PASS  Clearing 5 chambers unlocks the Claymore (["Claymore"])
+PASS  Completing a descent unlocks the Polearm (["Polearm"])
+PASS  Unlocks are only announced once
+PASS  Defeating 10 Hilichurl Shooters unlocks the Bow, announced once (["Bow"])
+PASS  Unlocked Bow can be equipped
+PASS  Other enemies don't count toward the Bow
+PASS  Weapon unlocks are saved and reloaded
+PASS  Shooter kill progress is saved
+PASS  15 Swirls unlock the Catalyst with one notification
+PASS  Other reactions don't count toward the Catalyst
+PASS  Catalyst unlock and Swirl count are saved
+PASS  Chamber and descent counts are saved
+PASS  Corrupted progress file handled gracefully
+PASS  Room maps are valid for 60 random seeds 
+PASS  Blessing data loads (92 entries)
+PASS  Venti offers at least 6 blessings
+PASS  Zhongli offers at least 6 blessings
+PASS  Bennett offers at least 6 blessings
+PASS  Kazuha offers at least 6 blessings
+PASS  Xiangling offers at least 6 blessings
+PASS  Fischl offers at least 6 blessings
+PASS  Xingqiu offers at least 6 blessings
+PASS  Nahida offers at least 6 blessings
+PASS  sword has 4 weapon refinements
+PASS  claymore has 4 weapon refinements
+PASS  polearm has 4 weapon refinements
+PASS  bow has 4 weapon refinements
+PASS  catalyst has 4 weapon refinements
+PASS  8 artifacts exist
+PASS  Every description fills in its values
+PASS  Contract of Stone raises Max HP and heals
+PASS  Legendary Fantastic Voyage gives +30% ATK
+PASS  Chihayaburu shortens the skill cooldown
+PASS  The same blessing can't be taken twice
+PASS  Every blessing, refinement and artifact applies without errors
+PASS  Blessing rewards offer 3 different blessings from that provider
+PASS  Weapon refinements match the equipped weapon (Bow)
+PASS  Rarity weighting: Common > Rare > Epic > Legendary [248, 103, 38, 11]
+PASS  Elite rewards are at least Rare
+PASS  Duo blessing appears once Venti and Kazuha are both chosen
+PASS  Duo blessing stays hidden without both providers
+PASS  Owned blessings are never offered again
+PASS  Normal-attack blessing adds ~50% damage (x1.46)
+PASS  Windborne Ballad: the 3rd hit releases a gust
+PASS  Shields absorb damage before HP
+PASS  Jade Shield: chambers start with a shield
+PASS  Lucky Day: defeating an enemy heals
+PASS  Zephyr's Step: dashing releases a damaging gust
+PASS  Echoing Thrust: critical hits strike again
+PASS  Gale of the Wanderer: larger Palm Vortex
+PASS  Stone Stele: the skill grants a shield
+PASS  Inspiration Field: the burst heals
+PASS  Crimson Maple: Swirl grants an elemental damage buff
+PASS  Lightning Flurry: the flurry hits 5 times
+PASS  Bow refinements: extra pierce and splitting arrows
+PASS  Chain Spell: orbs bounce to another enemy
+PASS  Triple Edge: the 3rd sword hit adds an extra slash
+PASS  New Run starts a descent at chamber 1
+PASS  The descent starts at full HP
+PASS  Chamber 1 has 3 exit doors
+PASS  Doors stay closed during combat
+PASS  Chamber 1 spawns enemies
+PASS  Defeating every enemy clears the chamber
+PASS  Enemies drop Mora (23)
+PASS  A blessing reward appears in chamber 1
+PASS  Claiming opens the 3-card reward screen and pauses
+PASS  Choosing a card adds the blessing and resumes
+PASS  Doors open after the reward is claimed
+PASS  Tab/M opens the room map
+PASS  Closing the map resumes the game
+PASS  Entering a door advances the descent and stores HP
+PASS  HP carries over to the next chamber
+PASS  Blessings carry over to the next chamber
+PASS  Mora rewards add Mora
+PASS  Max HP reward adds 15 Max HP
+PASS  The map contains a healing chamber
+PASS  Statue of the Seven heals 40% (70 HP)
+PASS  Rest chambers open their doors immediately
+PASS  The map contains a shop
+PASS  Marjorie's shop opens
+PASS  Purchases ask for confirmation first
+PASS  Buying Sweet Madame spends 45 Mora and heals
+PASS  Sold items can't be bought again
+PASS  Items can't be bought without enough Mora
+PASS  Leaving the shop resumes the game
+PASS  The treasure chest offers artifacts
+PASS  Choosing from the chest adds an artifact
+PASS  The map contains an elite chamber
+PASS  Elite chambers have 2 waves and better rewards
+PASS  Enemies get tougher deeper in the descent
+PASS  The final chamber holds Maguu Kenki and has no exits
+PASS  Defeating Maguu Kenki completes the descent
+PASS  The descent summary screen appears
+PASS  Dying ends the descent with a summary
+PASS  Vaporize (Pyro on Hydro) x1.5 (x1.51)
+PASS  Vaporize (Hydro on Pyro) x2 (x2.00)
+PASS  Melt (Pyro on Cryo) x2 (x1.92)
+PASS  Overloaded explodes and knocks enemies back
+PASS  Superconduct: +40% physical damage taken (x1.36)
+PASS  Electro-Charged shocks the target over time
+PASS  Electro-Charged chains to a nearby wet enemy only
+PASS  Frozen: Hydro + Cryo freezes the enemy
+PASS  Frozen enemies can't move
+PASS  Frozen enemies carry Cryo (Swirl spreads it)
+PASS  Light hits don't break the ice
+PASS  Heavy hits Shatter Frozen enemies for bonus damage
+PASS  Burning: Dendro + Pyro burns over time
+PASS  Bloom creates a Dendro Core
+PASS  Dendro Cores burst after 5 s and damage enemies
+PASS  Hyperbloom: Electro launches the core at an enemy
+PASS  Burgeon: Pyro detonates the core in a wide blast
+PASS  Crystallize drops a crystal shard
+PASS  Picking up the shard grants a shield (18)
+PASS  Reaction blessings boost reaction damage (x2.12)
+PASS  Reactions are counted for the run summary
+PASS  Infusion blessings add an element to attacks (Pyro on normal hits)
+PASS  Infusions have a short cooldown per enemy
+PASS  Elemental damage blessings (+50% Pyro: x1.54)
+PASS  Thundering Retribution: crits add Electro
+PASS  Guoba, Oz and Rain Screen join the Traveler
+PASS  Guoba breathes Pyro fire on nearby enemies
+PASS  Oz shoots Electro bolts at enemies
+PASS  Rain Screen swords cut enemies with Hydro
+PASS  Midnight Phantasmagoria: dashing calls lightning
+PASS  Illusory Heart: dashing releases Dendro
+PASS  Xiangling offers elemental blessings
+PASS  Fischl offers elemental blessings
+PASS  Xingqiu offers elemental blessings
+PASS  Nahida offers elemental blessings
+PASS  5 elemental Slimes carry their element permanently
+PASS  Slimes leave an elemental puddle when defeated
+PASS  Slimes telegraph a leap slam before it lands
+PASS  Frozen enemies can't start attacks
+PASS  Abyss Mage variants (Cryo Abyss Mage)
+PASS  A Cryo shield is immune to Cryo
+PASS  A Cryo shield is weakest to Pyro
+PASS  An Electro shield is weak to Cryo
+PASS  Hydro puddles make enemies Wet
+PASS  Palm Vortex over a puddle absorbs Hydro
+PASS  Frost patches slow the Traveler
+PASS  Embers burn the Traveler lightly
+PASS  Electro pylons warn, then shock everything nearby
+PASS  Every chamber on the map has an elemental theme
+PASS  Chamber waves include slimes of the chamber's element
+PASS  Deep chambers place 3 elemental hazards (3)
+PASS  Hazards use an element that reacts with the chamber's enemies
+PASS  Electro Slimes spawn in an Electro chamber
+PASS  Elemental chambers can be cleared
+PASS  The boss chamber uses its own arena (Kenki's Shrine)
+PASS  Maguu Kenki appears
+PASS  The boss is not scaled by chamber depth
+PASS  The HUD shows the boss health bar
+PASS  Kenki Combo: telegraphed slashes hit a Traveler in front
+PASS  Kenki Combo misses a Traveler who keeps distance
+PASS  Gale Dash: a line telegraph, then a dash that hits
+PASS  Wind Burst hits everything around him
+PASS  Wind Burst can be avoided by leaving the circle
+PASS  Frost Crescents hit and chill (slow) the Traveler
+PASS  Shadow Clones: two clones appear
+PASS  Shadow Clones dash through the Traveler
+PASS  Shadow Clones vanish after their dash
+PASS  Frostfall: Cryo strikes rain around the Traveler
+PASS  Frostfall leaves frost patches (6)
+PASS  Kenki's Judgment: standing close to him is safe (and he is vulnerable)
+PASS  Kenki's Judgment hits a Traveler who stays far away
+PASS  Maguu Kenki resists Frozen (shorter freeze)
+PASS  Breaking his poise stuns Maguu Kenki
+PASS  A poise-broken Kenki takes extra damage (x1.23)
+PASS  Reactions wear down his poise much faster
+PASS  Phase 2 begins at 66% HP — damage can't skip it
+PASS  He is immune while changing phase
+PASS  Phase 3 begins at 33% HP
+PASS  Phase 3 opens with Kenki's Judgment
+PASS  Defeating Maguu Kenki wins the descent
+PASS  The Victory screen appears
+PASS  The Victory screen lists the run statistics
+PASS  Victory awards Starglitter
+PASS  Boss defeats are recorded
+PASS  Run statistics are tracked (dealt, taken, best hit, Mora)
+PASS  The boss bar disappears after his defeat
+PASS  The Game Over screen appears when the Traveler falls
+PASS  Game Over names who defeated you and where
+PASS  Defeat still keeps earned Starglitter
+PASS  Upgrades can't be bought without Starglitter
+PASS  Upgrades stop at their max rank
+PASS  Upgrade costs rise with each rank (450 spent)
+PASS  Vitality: +50 Max HP at rank 5
+PASS  Dandelion Might: +5% ATK
+PASS  Windborne Steps: shorter dash cooldown
+PASS  Guild Stipend: start with 60 Mora
+PASS  Dandelion Tea: heal after each chamber
+PASS  Elemental Insight: +8% reaction damage
+PASS  Archon's Favor and Statue's Grace carry into the descent
+PASS  Archon's Favor makes rarer blessings more likely (473 vs 220)
+PASS  Permanent upgrades and Starglitter are saved and loaded
+PASS  A corrupted save is recovered from the backup
+PASS  Missing or broken saves never crash the game
+PASS  Damaged values in a save are clamped or ignored
+PASS  Statue's Grace: rise again once with 50% HP
+PASS  Statue's Grace works only once per descent
+PASS  Dandelion Tea heals after a chamber is cleared
+PASS  Locked blessing givers never appear on the map
+PASS  Locked artifacts are never offered
+PASS  Unlocks need enough Starglitter
+PASS  Lisa's archives unlock new blessing givers
+PASS  An unlock can't be bought twice
+PASS  Geo starts locked
+PASS  Defeating Maguu Kenki awakens the Geo Traveler
+PASS  The Traveler uses the selected element (Geo)
+PASS  Starfell Sword: a meteor hits and leaves a stone construct
+PASS  Geo on an aura Crystallizes (shield shard)
+PASS  The construct is solid (blocks movement)
+PASS  Wake of Earth shatters the constructs
+PASS  Wake of Earth's shockwaves damage nearby enemies
+PASS  Every descent has an NPC encounter in chamber 3
+PASS  Encounters show who is waiting on the map
+PASS  The encounter guest waits; doors stay closed until you choose
+PASS  Talking opens a dialogue with two choices
+PASS  Venti's ballad heals, then the doors open
+PASS  Furina's wager doubles or halves your Mora (50)
+PASS  Bennett's shortcut costs HP and offers an Epic+ blessing
+PASS  Bennett's blessings are at least Epic
+PASS  Abandoning a descent shows the summary
+PASS  Abandoning still keeps Starglitter and records the run
+PASS  The summary leads back to Mondstadt
+PASS  Mondstadt hub loads; the Traveler walks but can't attack
+PASS  Hub has the Statue, the Domain Gate, Venti, Katheryne, Lisa and Amber
+PASS  Attacks are disabled in the hub
+PASS  The Traveler can walk around Mondstadt
+PASS  Walking up to the Statue shows its prompt
+PASS  The Statue opens the upgrade screen
+PASS  Upgrades need a confirm click, then apply
+PASS  Buying an upgrade makes flowers bloom in the plaza
+PASS  Venti tells the story on the first visit
+PASS  The Traveler can't walk away mid-conversation
+PASS  Finished conversations are remembered
+PASS  Afterwards Venti uses idle lines
+PASS  New conversations appear as you progress (after a fall)
+PASS  Katheryne shows the records board
+PASS  Records list lifetime statistics
+PASS  Lisa opens the archives (unlocks)
+PASS  Amber offers the training grounds
+PASS  The Domain Gate offers weapons and elements (Geo locked)
+PASS  The Domain Gate starts a descent
+PASS  Mondstadt changes as you progress (lanterns, banners, trophy, library)
+PASS  The Domain Gate turns golden after defeating Maguu Kenki
+PASS  Sprite rendering is OFF by default (procedural Aether)
+PASS  Visual layers exist (character + front effects)
+PASS  With the switch OFF the sprite renderer draws nothing
+PASS  Direction picker maps the 8 slice centres to E, SE, S, SW, W, NW, N, NE
+PASS  Direction picker has a 6 degree anti-flicker band
+PASS  Standing still keeps the last direction
+PASS  W, NW and SW reuse mirrored E, NE and SE strips
+PASS  Strip + JSON metadata load (frames, fps, loop, anchor, hand, behind, impact)
+PASS  A strip that is not a whole number of 256 px frames is rejected
+PASS  Missing JSON falls back to safe defaults
+PASS  Frame timing: looping strips wrap, one-shot strips hold the last frame
+PASS  Production sprites found: idle south strip loads
+PASS  SPRITES mode without art runs without errors
+PASS  Code-injected strip registers
+PASS  Hand anchor converts to world space at 0.5 scale and mirrors for W ((25.0, -43.0) / (-25.0, -43.0))
+PASS  Per-frame weapon_behind flag is read
+PASS  A missing animation shows idle, and the weapon keeps the code's hand position
+PASS  TEST mode builds in-memory test frames (idle + run x 5 directions)
+PASS  Running east shows the east run strip
+PASS  Running west mirrors the east strip; facing still follows movement
+PASS  The weapon grip sits on the painted hand anchor
+PASS  Facing north draws the weapon behind the body
+PASS  Stopping switches to idle and keeps the direction
+PASS  Hit flash drives the character shader in sprite mode
+PASS  Dash afterimages copy the sprite frame in sprite mode (4 ghosts)
+PASS  Weapon PNG is used only if it exists (procedural sword until Phase C)
+PASS  Switching OFF restores the procedural hand position
+PASS  Switching OFF disables the sprite flash shader
+PASS  Traveler dies at 0 HP
+PASS  Arena registers the defeat
+PASS  Defeat screen appears
+========== QA RESULT: 419 passed, 0 failed ==========

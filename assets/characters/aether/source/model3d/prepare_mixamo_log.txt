@@ -1,0 +1,7 @@
+imported: Body=624893, Braid=38099, Cape=8996
+Body: 44999 faces after cleanup
+Braid: 5998 faces after cleanup
+Cape: 8996 faces after cleanup
+joined: 59993 faces, 30468 vertices
+size (m): x=0.621 y=0.275 z=0.828
+saved aether_v4_fixed.blend and aether_v4_mixamo.fbx

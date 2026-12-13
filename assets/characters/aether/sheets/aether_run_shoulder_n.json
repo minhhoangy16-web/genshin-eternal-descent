@@ -1,0 +1,80 @@
+{
+  "anim": "run_shoulder",
+  "dir": "n",
+  "fps": 12,
+  "loop": true,
+  "frame_size": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    236
+  ],
+  "frames": [
+    {
+      "hand": [
+        166.54,
+        85.29
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        166.39,
+        90.25
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        165.9,
+        84.96
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        165.26,
+        78.3
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        164.96,
+        82.87
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        165.26,
+        86.56
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        165.9,
+        82.16
+      ],
+      "weapon_behind": true,
+      "impact": false
+    },
+    {
+      "hand": [
+        166.39,
+        78.03
+      ],
+      "weapon_behind": true,
+      "impact": false
+    }
+  ]
+}

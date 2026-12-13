@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/characters/aether_base_stats.tres" id="2_stats"]
+
+[node name="Player" type="CharacterBody2D"]
+motion_mode = 1
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_script")
+base_stats = ExtResource("2_stats")

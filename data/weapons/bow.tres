@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapons/weapon_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://scripts/combat/weapons/bow_behavior.gd" id="2_behavior"]
+
+[resource]
+script = ExtResource("1_data")
+weapon_id = "bow"
+weapon_name = "Bow"
+weapon_type = 3
+type_label = "Bow · Ranged weapon"
+description = "A Favonius warbow. Fight from a distance, keep moving and pick your targets — weaker per arrow, but far safer."
+normal_attack_desc = "Aim with the mouse: a 4-step volley (single, single, double, triple fan). You can keep walking while shooting, and arrows lean slightly toward enemies near the cursor."
+charged_attack_desc = "Hold to draw. Lv1 (gold) fires a power shot that pierces. Lv2 (element colour) fires an elemental arrow that carries the Traveler's element and bursts on every enemy it pierces."
+special_desc = "Long range, +5% Crit Rate, move while shooting. Requires aiming and positioning. Fully charged arrows trigger Swirl from a distance."
+base_damage = 1.0
+attack_speed = 1.0
+attack_range = 1.0
+crit_rate_bonus = 0.05
+shield_damage_mult = 1.0
+super_armor = false
+charge_time = 0.28
+rating_damage = 2
+rating_speed = 4
+rating_range = 5
+combo = [{"arrows": 1, "mult": 0.6, "speed": 1500.0, "pierce": 1, "time": 0.2, "hit_at": 0.04, "chain": 0.5, "move": 0.65, "recoil": 40.0, "sound": "none"}, {"arrows": 1, "mult": 0.6, "speed": 1500.0, "pierce": 1, "time": 0.2, "hit_at": 0.04, "chain": 0.5, "move": 0.65, "recoil": 40.0, "sound": "none"}, {"arrows": 2, "spread": 0.1, "mult": 0.45, "speed": 1500.0, "pierce": 1, "time": 0.26, "hit_at": 0.05, "chain": 0.5, "move": 0.6, "recoil": 60.0, "sound": "none"}, {"arrows": 3, "spread": 0.16, "mult": 0.42, "speed": 1550.0, "pierce": 1, "time": 0.36, "hit_at": 0.07, "move": 0.55, "recoil": 90.0, "sound": "none"}]
+charged = {"mode": "release", "time": 0.25, "lv1_time": 0.45, "lv2_time": 1.0, "mult0": 0.9, "mult1": 1.6, "mult2": 2.4, "pierce0": 1, "pierce1": 3, "pierce2": 5, "speed": 1900.0, "arrow_range": 900.0, "explode_radius": 95.0, "explode_mult": 0.9, "sound": "none"}
+behavior = ExtResource("2_behavior")
+art = "bow"
+accent_color = Color(0.55, 0.85, 0.5, 1)
+implemented = true
+unlocked_by_default = false
+unlock_requirement = "Defeat 10 Hilichurl Shooters — learn the bow from your enemies (progress is saved across runs)."

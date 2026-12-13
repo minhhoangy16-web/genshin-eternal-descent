@@ -1,0 +1,2007 @@
+{
+ "providers": {
+  "venti": {
+   "name": "Venti",
+   "title": "Bard of the Winds",
+   "element": "Anemo",
+   "color": [
+    0.45,
+    1.0,
+    0.8
+   ],
+   "quote": "Ehe! The winds are on your side, Traveler~"
+  },
+  "zhongli": {
+   "name": "Zhongli",
+   "title": "Consultant of the Wangsheng Funeral Parlor",
+   "element": "Geo",
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "quote": "A contract, then. Let stone be your shield."
+  },
+  "bennett": {
+   "name": "Bennett",
+   "title": "Adventurers' Guild Hopeful",
+   "element": "Pyro",
+   "color": [
+    1.0,
+    0.52,
+    0.25
+   ],
+   "quote": "Leave it to me! ...What's the worst that could happen?"
+  },
+  "kazuha": {
+   "name": "Kazuha",
+   "title": "Wandering Samurai",
+   "element": "Anemo",
+   "color": [
+    0.9,
+    0.3,
+    0.38
+   ],
+   "quote": "The wind tells me your path. Let it guide your blade."
+  },
+  "weapon": {
+   "name": "Weapon Refinement",
+   "title": "Resonance of your weapon",
+   "element": "",
+   "color": [
+    0.82,
+    0.85,
+    0.95
+   ],
+   "quote": "Your weapon hums with the domain's power..."
+  },
+  "artifact": {
+   "name": "Artifact",
+   "title": "Relics of forgotten heroes",
+   "element": "",
+   "color": [
+    0.75,
+    0.55,
+    1.0
+   ],
+   "quote": "Echoes of heroes long gone rest within."
+  },
+  "xiangling": {
+   "name": "Xiangling",
+   "title": "Exquisite Delicacy",
+   "element": "Pyro",
+   "color": [
+    1.0,
+    0.5,
+    0.28
+   ],
+   "glyph": "Xl",
+   "quote": "Guoba, let's cook these monsters up!"
+  },
+  "fischl": {
+   "name": "Fischl",
+   "title": "Prinzessin der Verurteilung",
+   "element": "Electro",
+   "color": [
+    0.72,
+    0.48,
+    1.0
+   ],
+   "glyph": "F",
+   "quote": "Oz! Lend this wanderer the thunder of the Immernachtreich!"
+  },
+  "xingqiu": {
+   "name": "Xingqiu",
+   "title": "Juvenile Galant",
+   "element": "Hydro",
+   "color": [
+    0.35,
+    0.66,
+    1.0
+   ],
+   "glyph": "Xq",
+   "quote": "Rain and blade, at your service, Traveler."
+  },
+  "nahida": {
+   "name": "Nahida",
+   "title": "Physic of Purity",
+   "element": "Dendro",
+   "color": [
+    0.55,
+    0.85,
+    0.3
+   ],
+   "glyph": "N",
+   "quote": "Let wisdom take root in every strike you make."
+  }
+ },
+ "blessings": [
+  {
+   "id": "venti_gale",
+   "provider": "venti",
+   "name": "Gale of the Wanderer",
+   "desc": "Palm Vortex is {v}% larger and pulls harder.",
+   "category": "Elemental Skill",
+   "element": "Anemo",
+   "effects": [
+    {
+     "mod": "vortex_radius",
+     "v": [
+      20,
+      30,
+      40,
+      50
+     ]
+    }
+   ]
+  },
+  {
+   "id": "venti_sonnet",
+   "provider": "venti",
+   "name": "Skyward Sonnet",
+   "desc": "Elemental Skill deals +{v}% damage.",
+   "category": "Elemental Skill",
+   "element": "Anemo",
+   "effects": [
+    {
+     "mod": "skill_dmg",
+     "v": [
+      30,
+      45,
+      60,
+      75
+     ]
+    }
+   ]
+  },
+  {
+   "id": "venti_ballad",
+   "provider": "venti",
+   "name": "Windborne Ballad",
+   "desc": "Every 3rd normal-attack hit releases a gust dealing Anemo damage ({v}% ATK).",
+   "category": "Normal Attack",
+   "element": "Anemo",
+   "effects": [
+    {
+     "mod": "wind_echo",
+     "v": [
+      50,
+      70,
+      90,
+      110
+     ]
+    }
+   ]
+  },
+  {
+   "id": "venti_stormeye",
+   "provider": "venti",
+   "name": "Stormeye",
+   "desc": "Gust Surge lasts {v}% longer.",
+   "category": "Elemental Burst",
+   "element": "Anemo",
+   "effects": [
+    {
+     "mod": "burst_duration",
+     "v": [
+      25,
+      40,
+      55,
+      70
+     ]
+    }
+   ]
+  },
+  {
+   "id": "venti_freedom",
+   "provider": "venti",
+   "name": "Song of Freedom",
+   "desc": "Swirl deals +{v}% damage.",
+   "category": "Reaction",
+   "element": "Anemo",
+   "effects": [
+    {
+     "stat": "reaction_bonus",
+     "op": "add",
+     "v": [
+      0.3,
+      0.45,
+      0.6,
+      0.75
+     ],
+     "pct": true
+    }
+   ]
+  },
+  {
+   "id": "venti_zephyr",
+   "provider": "venti",
+   "name": "Zephyr's Step",
+   "desc": "Dashing leaves a gust dealing Anemo damage ({v}% ATK) and pushing enemies away.",
+   "category": "Dash",
+   "element": "Anemo",
+   "effects": [
+    {
+     "mod": "dash_gust",
+     "v": [
+      60,
+      80,
+      100,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zhongli_jade",
+   "provider": "zhongli",
+   "name": "Jade Shield",
+   "desc": "Start each chamber with a {v} HP shield.",
+   "category": "Defense",
+   "element": "Geo",
+   "effects": [
+    {
+     "mod": "room_shield",
+     "v": [
+      20,
+      30,
+      40,
+      50
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zhongli_stele",
+   "provider": "zhongli",
+   "name": "Stone Stele",
+   "desc": "Casting your Elemental Skill grants a {v} HP shield.",
+   "category": "Elemental Skill",
+   "element": "Geo",
+   "effects": [
+    {
+     "mod": "skill_shield",
+     "v": [
+      12,
+      18,
+      24,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zhongli_contract",
+   "provider": "zhongli",
+   "name": "Contract of Stone",
+   "desc": "Max HP +{v}.",
+   "category": "Defense",
+   "element": "Geo",
+   "effects": [
+    {
+     "stat": "max_hp",
+     "op": "add",
+     "v": [
+      20,
+      30,
+      40,
+      50
+     ],
+     "pct": false
+    }
+   ]
+  },
+  {
+   "id": "zhongli_dominus",
+   "provider": "zhongli",
+   "name": "Dominus Lapidis",
+   "desc": "Take {v}% less damage.",
+   "category": "Defense",
+   "element": "Geo",
+   "effects": [
+    {
+     "stat": "damage_reduction",
+     "op": "add",
+     "v": [
+      0.08,
+      0.12,
+      0.16,
+      0.2
+     ],
+     "pct": true
+    }
+   ]
+  },
+  {
+   "id": "zhongli_resolve",
+   "provider": "zhongli",
+   "name": "Unyielding Resolve",
+   "desc": "While shielded, deal +{v}% damage.",
+   "category": "Damage",
+   "element": "Geo",
+   "effects": [
+    {
+     "mod": "shielded_dmg",
+     "v": [
+      15,
+      22,
+      30,
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zhongli_planet",
+   "provider": "zhongli",
+   "name": "Planet Befall",
+   "desc": "Charged attacks deal +{v}% damage.",
+   "category": "Charged Attack",
+   "element": "Geo",
+   "effects": [
+    {
+     "mod": "charged_dmg",
+     "v": [
+      30,
+      45,
+      60,
+      75
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bennett_voyage",
+   "provider": "bennett",
+   "name": "Fantastic Voyage",
+   "desc": "ATK +{v}%.",
+   "category": "Damage",
+   "element": "Pyro",
+   "effects": [
+    {
+     "stat": "attack",
+     "op": "mult",
+     "v": [
+      0.12,
+      0.18,
+      0.24,
+      0.3
+     ],
+     "pct": true
+    }
+   ]
+  },
+  {
+   "id": "bennett_passion",
+   "provider": "bennett",
+   "name": "Passion Overload",
+   "desc": "Normal attacks deal +{v}% damage.",
+   "category": "Normal Attack",
+   "element": "Pyro",
+   "effects": [
+    {
+     "mod": "normal_dmg",
+     "v": [
+      20,
+      30,
+      40,
+      50
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bennett_spirit",
+   "provider": "bennett",
+   "name": "Unstoppable Spirit",
+   "desc": "Below 50% HP, deal +{v}% damage.",
+   "category": "Damage",
+   "element": "Pyro",
+   "effects": [
+    {
+     "mod": "low_hp_dmg",
+     "v": [
+      25,
+      40,
+      55,
+      70
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bennett_field",
+   "provider": "bennett",
+   "name": "Inspiration Field",
+   "desc": "Using your Elemental Burst heals {v}% Max HP.",
+   "category": "Elemental Burst",
+   "element": "Pyro",
+   "effects": [
+    {
+     "mod": "burst_heal",
+     "v": [
+      10,
+      15,
+      20,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bennett_lucky",
+   "provider": "bennett",
+   "name": "Lucky Day",
+   "desc": "Defeating an enemy heals {v} HP.",
+   "category": "Healing",
+   "element": "Pyro",
+   "effects": [
+    {
+     "mod": "kill_heal",
+     "v": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bennett_daredevil",
+   "provider": "bennett",
+   "name": "Daredevil",
+   "desc": "Crit Rate +{v}%.",
+   "category": "Critical",
+   "element": "Pyro",
+   "effects": [
+    {
+     "stat": "crit_rate",
+     "op": "add",
+     "v": [
+      0.06,
+      0.09,
+      0.12,
+      0.15
+     ],
+     "pct": true
+    }
+   ]
+  },
+  {
+   "id": "kazuha_chihaya",
+   "provider": "kazuha",
+   "name": "Chihayaburu",
+   "desc": "Elemental Skill cooldown -{v}%.",
+   "category": "Elemental Skill",
+   "element": "Anemo",
+   "effects": [
+    {
+     "stat": "skill_cooldown",
+     "op": "mult",
+     "v": [
+      -0.15,
+      -0.22,
+      -0.3,
+      -0.38
+     ],
+     "pct": true
+    }
+   ]
+  },
+  {
+   "id": "kazuha_maple",
+   "provider": "kazuha",
+   "name": "Crimson Maple",
+   "desc": "After triggering Swirl, deal +{v}% elemental damage for 6 s.",
+   "category": "Reaction",
+   "element": "Anemo",
+   "effects": [
+    {
+     "mod": "swirl_buff",
+     "v": [
+      20,
+      30,
+      40,
+      50
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kazuha_soumon",
+   "provider": "kazuha",
+   "name": "Soumon Swordsmanship",
+   "desc": "Combo finishers deal +{v}% damage and carry the Traveler's element.",
+   "category": "Normal Attack",
+   "element": "Anemo",
+   "effects": [
+    {
+     "mod": "finisher_dmg",
+     "v": [
+      25,
+      40,
+      55,
+      70
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kazuha_leaves",
+   "provider": "kazuha",
+   "name": "Scarlet Leaves",
+   "desc": "Dash cooldown -{v}%.",
+   "category": "Dash",
+   "element": "Anemo",
+   "effects": [
+    {
+     "stat": "dash_cooldown",
+     "op": "mult",
+     "v": [
+      -0.2,
+      -0.3,
+      -0.4,
+      -0.5
+     ],
+     "pct": true
+    }
+   ]
+  },
+  {
+   "id": "kazuha_midare",
+   "provider": "kazuha",
+   "name": "Midare Ranzan",
+   "desc": "Swirl covers a {v}% larger area.",
+   "category": "Reaction",
+   "element": "Anemo",
+   "effects": [
+    {
+     "mod": "swirl_radius",
+     "v": [
+      25,
+      40,
+      55,
+      70
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kazuha_sworn",
+   "provider": "kazuha",
+   "name": "Freedom-Sworn",
+   "desc": "Energy Recharge +{v}%.",
+   "category": "Elemental Burst",
+   "element": "Anemo",
+   "effects": [
+    {
+     "stat": "energy_recharge",
+     "op": "add",
+     "v": [
+      0.2,
+      0.3,
+      0.4,
+      0.5
+     ],
+     "pct": true
+    }
+   ]
+  },
+  {
+   "id": "duo_windsong",
+   "provider": "duo",
+   "duo": [
+    "venti",
+    "kazuha"
+   ],
+   "name": "Two Winds, One Song",
+   "desc": "Swirl deals +100% damage and covers a 50% larger area.",
+   "category": "Duo",
+   "element": "Anemo",
+   "effects": [
+    {
+     "stat": "reaction_bonus",
+     "op": "add",
+     "v": [
+      1.0
+     ],
+     "pct": true
+    },
+    {
+     "mod": "swirl_radius",
+     "v": [
+      50
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_hearth",
+   "provider": "duo",
+   "duo": [
+    "zhongli",
+    "bennett"
+   ],
+   "name": "Hearth of the Contract",
+   "desc": "While shielded, regenerate 2 HP per second. Shields are 50% stronger.",
+   "category": "Duo",
+   "element": "Geo",
+   "effects": [
+    {
+     "mod": "shield_regen",
+     "v": [
+      2
+     ]
+    },
+    {
+     "mod": "shield_mult",
+     "v": [
+      50
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xiangling_guoba",
+   "provider": "xiangling",
+   "name": "Guoba Attack",
+   "desc": "Guoba joins you in every chamber, breathing Pyro fire at nearby enemies ({v}% ATK).",
+   "category": "Companion",
+   "element": "Pyro",
+   "effects": [
+    {
+     "mod": "guoba",
+     "v": [
+      45,
+      60,
+      75,
+      95
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xiangling_pyronado",
+   "provider": "xiangling",
+   "name": "Pyronado",
+   "desc": "Gust Surge's hits also deal Pyro damage ({v}% ATK).",
+   "category": "Elemental Burst",
+   "element": "Pyro",
+   "effects": [
+    {
+     "mod": "pyro_burst",
+     "v": [
+      30,
+      40,
+      50,
+      65
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xiangling_crossfire",
+   "provider": "xiangling",
+   "name": "Crossfire",
+   "desc": "Charged Attacks also deal Pyro damage ({v}% ATK).",
+   "category": "Charged Attack",
+   "element": "Pyro",
+   "effects": [
+    {
+     "mod": "pyro_charged",
+     "v": [
+      50,
+      70,
+      90,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xiangling_chili",
+   "provider": "xiangling",
+   "name": "Chili Pepper",
+   "desc": "Pyro damage +{v}%.",
+   "category": "Elemental",
+   "element": "Pyro",
+   "effects": [
+    {
+     "mod": "pyro_dmg",
+     "v": [
+      20,
+      30,
+      40,
+      55
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xiangling_overcooked",
+   "provider": "xiangling",
+   "name": "Overcooked",
+   "desc": "Vaporize and Melt deal +{v}% more damage.",
+   "category": "Reaction",
+   "element": "Pyro",
+   "effects": [
+    {
+     "mod": "rx_vaporize",
+     "v": [
+      30,
+      45,
+      60,
+      80
+     ]
+    },
+    {
+     "mod": "rx_melt",
+     "v": [
+      30,
+      45,
+      60,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xiangling_wok",
+   "provider": "xiangling",
+   "name": "Hot Wok",
+   "desc": "Overloaded explosions are {v}% larger and stronger.",
+   "category": "Reaction",
+   "element": "Pyro",
+   "effects": [
+    {
+     "mod": "rx_overloaded",
+     "v": [
+      25,
+      40,
+      55,
+      70
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fischl_oz",
+   "provider": "fischl",
+   "name": "Nightrider",
+   "desc": "Oz the raven fights beside you, firing Electro bolts ({v}% ATK).",
+   "category": "Companion",
+   "element": "Electro",
+   "effects": [
+    {
+     "mod": "oz",
+     "v": [
+      30,
+      40,
+      52,
+      65
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fischl_stellar",
+   "provider": "fischl",
+   "name": "Stellar Predator",
+   "desc": "Charged Attacks also deal Electro damage ({v}% ATK).",
+   "category": "Charged Attack",
+   "element": "Electro",
+   "effects": [
+    {
+     "mod": "electro_charged",
+     "v": [
+      50,
+      70,
+      90,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fischl_midnight",
+   "provider": "fischl",
+   "name": "Midnight Phantasmagoria",
+   "desc": "Dashing calls lightning down on the nearest enemy ({v}% ATK).",
+   "category": "Dash",
+   "element": "Electro",
+   "effects": [
+    {
+     "mod": "dash_lightning",
+     "v": [
+      60,
+      80,
+      100,
+      130
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fischl_hex",
+   "provider": "fischl",
+   "name": "Undone Be Thy Sinful Hex",
+   "desc": "Superconduct and Electro-Charged deal +{v}% damage.",
+   "category": "Reaction",
+   "element": "Electro",
+   "effects": [
+    {
+     "mod": "rx_superconduct",
+     "v": [
+      30,
+      45,
+      60,
+      80
+     ]
+    },
+    {
+     "mod": "rx_electro_charged",
+     "v": [
+      30,
+      45,
+      60,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fischl_bolts",
+   "provider": "fischl",
+   "name": "Bolts of Downfall",
+   "desc": "Electro damage +{v}%.",
+   "category": "Elemental",
+   "element": "Electro",
+   "effects": [
+    {
+     "mod": "electro_dmg",
+     "v": [
+      20,
+      30,
+      40,
+      55
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fischl_retribution",
+   "provider": "fischl",
+   "name": "Thundering Retribution",
+   "desc": "Critical hits also deal Electro damage ({v}% ATK).",
+   "category": "Critical",
+   "element": "Electro",
+   "effects": [
+    {
+     "mod": "electro_crit",
+     "v": [
+      40,
+      55,
+      70,
+      90
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xingqiu_rainscreen",
+   "provider": "xingqiu",
+   "name": "Rain Screen",
+   "desc": "Three rain swords orbit you, cutting enemies with Hydro ({v}% ATK). You take 10% less damage.",
+   "category": "Companion",
+   "element": "Hydro",
+   "effects": [
+    {
+     "mod": "rain_screen",
+     "v": [
+      30,
+      40,
+      50,
+      65
+     ]
+    },
+    {
+     "stat": "damage_reduction",
+     "op": "add",
+     "v": [
+      0.1,
+      0.1,
+      0.1,
+      0.1
+     ],
+     "pct": true
+    }
+   ]
+  },
+  {
+   "id": "xingqiu_raincutter",
+   "provider": "xingqiu",
+   "name": "Raincutter",
+   "desc": "Gust Surge's hits also deal Hydro damage ({v}% ATK).",
+   "category": "Elemental Burst",
+   "element": "Hydro",
+   "effects": [
+    {
+     "mod": "hydro_burst",
+     "v": [
+      30,
+      40,
+      50,
+      65
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xingqiu_guhua",
+   "provider": "xingqiu",
+   "name": "Guhua Style",
+   "desc": "Normal Attacks also deal Hydro damage ({v}% ATK).",
+   "category": "Normal Attack",
+   "element": "Hydro",
+   "effects": [
+    {
+     "mod": "hydro_normal",
+     "v": [
+      20,
+      26,
+      32,
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xingqiu_fatal",
+   "provider": "xingqiu",
+   "name": "Fatal Rainscreen",
+   "desc": "Palm Vortex also deals Hydro damage ({v}% ATK).",
+   "category": "Elemental Skill",
+   "element": "Hydro",
+   "effects": [
+    {
+     "mod": "hydro_skill",
+     "v": [
+      30,
+      45,
+      60,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xingqiu_bookworm",
+   "provider": "xingqiu",
+   "name": "Bookworm's Focus",
+   "desc": "Hydro damage +{v}%.",
+   "category": "Elemental",
+   "element": "Hydro",
+   "effects": [
+    {
+     "mod": "hydro_dmg",
+     "v": [
+      20,
+      30,
+      40,
+      55
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xingqiu_rainbow",
+   "provider": "xingqiu",
+   "name": "Rainbow Bladework",
+   "desc": "Frozen lasts {v}% longer and Shatter hits harder.",
+   "category": "Reaction",
+   "element": "Hydro",
+   "effects": [
+    {
+     "mod": "rx_frozen",
+     "v": [
+      30,
+      50,
+      70,
+      100
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nahida_seed",
+   "provider": "nahida",
+   "name": "Seed of Skandha",
+   "desc": "Palm Vortex also deals Dendro damage ({v}% ATK).",
+   "category": "Elemental Skill",
+   "element": "Dendro",
+   "effects": [
+    {
+     "mod": "dendro_skill",
+     "v": [
+      30,
+      45,
+      60,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nahida_karma",
+   "provider": "nahida",
+   "name": "Tri-Karma Purification",
+   "desc": "Normal Attacks also deal Dendro damage ({v}% ATK).",
+   "category": "Normal Attack",
+   "element": "Dendro",
+   "effects": [
+    {
+     "mod": "dendro_normal",
+     "v": [
+      20,
+      26,
+      32,
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nahida_awakening",
+   "provider": "nahida",
+   "name": "Awakening Elucidated",
+   "desc": "Bloom, Hyperbloom and Burgeon deal +{v}% damage.",
+   "category": "Reaction",
+   "element": "Dendro",
+   "effects": [
+    {
+     "mod": "rx_bloom",
+     "v": [
+      35,
+      50,
+      70,
+      90
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nahida_compassion",
+   "provider": "nahida",
+   "name": "Compassion Illuminated",
+   "desc": "Burning deals +{v}% damage.",
+   "category": "Reaction",
+   "element": "Dendro",
+   "effects": [
+    {
+     "mod": "rx_burning",
+     "v": [
+      40,
+      60,
+      80,
+      110
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nahida_wisdom",
+   "provider": "nahida",
+   "name": "On All Things Meditated",
+   "desc": "Dendro damage +{v}%.",
+   "category": "Elemental",
+   "element": "Dendro",
+   "effects": [
+    {
+     "mod": "dendro_dmg",
+     "v": [
+      20,
+      30,
+      40,
+      55
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nahida_illusion",
+   "provider": "nahida",
+   "name": "Illusory Heart",
+   "desc": "Dashing releases a burst of Dendro ({v}% ATK).",
+   "category": "Dash",
+   "element": "Dendro",
+   "effects": [
+    {
+     "mod": "dash_dendro",
+     "v": [
+      50,
+      70,
+      90,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zhongli_jade_fragments",
+   "provider": "zhongli",
+   "name": "Jade Fragments",
+   "desc": "Charged Attacks also deal Geo damage ({v}% ATK) — Crystallize elemental auras into shields.",
+   "category": "Charged Attack",
+   "element": "Geo",
+   "effects": [
+    {
+     "mod": "geo_charged",
+     "v": [
+      50,
+      70,
+      90,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zhongli_petra",
+   "provider": "zhongli",
+   "name": "Lithic Resonance",
+   "desc": "Crystallize shields are {v}% stronger.",
+   "category": "Reaction",
+   "element": "Geo",
+   "effects": [
+    {
+     "mod": "rx_crystallize",
+     "v": [
+      40,
+      60,
+      80,
+      110
+     ]
+    }
+   ]
+  },
+  {
+   "id": "venti_ode",
+   "provider": "venti",
+   "name": "Wind's Grand Ode",
+   "desc": "Swirl deals +{v}% damage.",
+   "category": "Reaction",
+   "element": "Anemo",
+   "effects": [
+    {
+     "mod": "rx_swirl",
+     "v": [
+      30,
+      45,
+      60,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kazuha_freedom",
+   "provider": "kazuha",
+   "name": "Scarlet Mist",
+   "desc": "All reactions deal +{v}% damage.",
+   "category": "Reaction",
+   "element": "Anemo",
+   "effects": [
+    {
+     "mod": "reaction_dmg",
+     "v": [
+      15,
+      22,
+      30,
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_kitchen",
+   "provider": "duo",
+   "duo": [
+    "xiangling",
+    "bennett"
+   ],
+   "name": "Kitchen Fire",
+   "desc": "Pyro damage +40% and Guoba breathes fire twice as often.",
+   "category": "Duo",
+   "element": "Pyro",
+   "effects": [
+    {
+     "mod": "pyro_dmg",
+     "v": [
+      40
+     ]
+    },
+    {
+     "mod": "guoba_speed",
+     "v": [
+      100
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_stormwing",
+   "provider": "duo",
+   "duo": [
+    "fischl",
+    "venti"
+   ],
+   "name": "Stormwing",
+   "desc": "Electro-Charged chains to 2 more enemies and Oz fires 50% faster.",
+   "category": "Duo",
+   "element": "Electro",
+   "effects": [
+    {
+     "mod": "ec_chain",
+     "v": [
+      2
+     ]
+    },
+    {
+     "mod": "oz_speed",
+     "v": [
+      50
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_rainmaple",
+   "provider": "duo",
+   "duo": [
+    "xingqiu",
+    "kazuha"
+   ],
+   "name": "Rain on the Maple",
+   "desc": "Hydro damage +40%; Swirl covers a 30% larger area.",
+   "category": "Duo",
+   "element": "Hydro",
+   "effects": [
+    {
+     "mod": "hydro_dmg",
+     "v": [
+      40
+     ]
+    },
+    {
+     "mod": "swirl_radius",
+     "v": [
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_verdant",
+   "provider": "duo",
+   "duo": [
+    "nahida",
+    "zhongli"
+   ],
+   "name": "Verdant Jade",
+   "desc": "Dendro Cores that burst near you grant a 10 HP shield; Dendro damage +30%.",
+   "category": "Duo",
+   "element": "Dendro",
+   "effects": [
+    {
+     "mod": "core_shield",
+     "v": [
+      10
+     ]
+    },
+    {
+     "mod": "dendro_dmg",
+     "v": [
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_hyperbloom",
+   "provider": "duo",
+   "duo": [
+    "nahida",
+    "fischl"
+   ],
+   "name": "Lightning Seeds",
+   "desc": "Hyperbloom releases 2 extra homing seeds.",
+   "category": "Duo",
+   "element": "Dendro",
+   "effects": [
+    {
+     "mod": "hyperbloom_extra",
+     "v": [
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "refinements": [
+  {
+   "id": "sword_triple",
+   "provider": "weapon",
+   "weapon": "sword",
+   "name": "Triple Edge",
+   "desc": "The 3rd hit of your combo creates an extra slash.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "sword_extra_slash",
+     "v": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sword_shockwave",
+   "provider": "weapon",
+   "weapon": "sword",
+   "name": "Gale Shockwave",
+   "desc": "Charged slashes also release a shockwave around you.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "charged_shockwave",
+     "v": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sword_dashcrit",
+   "provider": "weapon",
+   "weapon": "sword",
+   "name": "Duelist's Step",
+   "desc": "+30% Crit Rate for 2 s after dashing.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "crit_after_dash",
+     "v": [
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sword_combo",
+   "provider": "weapon",
+   "weapon": "sword",
+   "name": "Honed Edge",
+   "desc": "Normal attacks deal +25% damage.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "normal_dmg",
+     "v": [
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "claymore_width",
+   "provider": "weapon",
+   "weapon": "claymore",
+   "name": "Titan's Reach",
+   "desc": "Claymore attacks cover a 25% larger area.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "weapon_range",
+     "v": [
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "claymore_quake",
+   "provider": "weapon",
+   "weapon": "claymore",
+   "name": "Earthshaker",
+   "desc": "The spin-slam is 30% larger and charged attacks deal +40% damage.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "slam_radius",
+     "v": [
+      30
+     ]
+    },
+    {
+     "mod": "charged_dmg",
+     "v": [
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "id": "claymore_feast",
+   "provider": "weapon",
+   "weapon": "claymore",
+   "name": "Warrior's Feast",
+   "desc": "Defeating an enemy heals 3 HP.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "kill_heal",
+     "v": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "claymore_iron",
+   "provider": "weapon",
+   "weapon": "claymore",
+   "name": "Iron Will",
+   "desc": "Take 25% less damage while attacking.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "armor_dr",
+     "v": [
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "polearm_reach",
+   "provider": "weapon",
+   "weapon": "polearm",
+   "name": "Long Reach",
+   "desc": "Polearm attacks reach 25% farther.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "weapon_range",
+     "v": [
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "polearm_echo",
+   "provider": "weapon",
+   "weapon": "polearm",
+   "name": "Echoing Thrust",
+   "desc": "Critical hits strike again for 40% of the damage.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "crit_echo",
+     "v": [
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "id": "polearm_lunge",
+   "provider": "weapon",
+   "weapon": "polearm",
+   "name": "Dragon Lunge",
+   "desc": "The charged lunge travels 40% farther and deals +50% damage.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "lunge_dist",
+     "v": [
+      40
+     ]
+    },
+    {
+     "mod": "charged_dmg",
+     "v": [
+      50
+     ]
+    }
+   ]
+  },
+  {
+   "id": "polearm_flurry",
+   "provider": "weapon",
+   "weapon": "polearm",
+   "name": "Lightning Flurry",
+   "desc": "The flurry strikes 5 times instead of 3.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "flurry_hits",
+     "v": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bow_pierce",
+   "provider": "weapon",
+   "weapon": "bow",
+   "name": "Piercing Shot",
+   "desc": "Arrows pierce 1 more enemy.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "arrow_pierce",
+     "v": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bow_power",
+   "provider": "weapon",
+   "weapon": "bow",
+   "name": "Steady Draw",
+   "desc": "Charge 30% faster; charged shots deal +40% damage.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "charge_speed",
+     "v": [
+      30
+     ]
+    },
+    {
+     "mod": "charged_dmg",
+     "v": [
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bow_split",
+   "provider": "weapon",
+   "weapon": "bow",
+   "name": "Splitting Arrows",
+   "desc": "Critical arrows split into 2 extra arrows.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "crit_split",
+     "v": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bow_wind",
+   "provider": "weapon",
+   "weapon": "bow",
+   "name": "Windborne Arrows",
+   "desc": "Normal arrows carry the Traveler's element.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "arrow_element",
+     "v": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "catalyst_power",
+   "provider": "weapon",
+   "weapon": "catalyst",
+   "name": "Arcane Focus",
+   "desc": "Orbs deal +25% damage.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "normal_dmg",
+     "v": [
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "catalyst_chain",
+   "provider": "weapon",
+   "weapon": "catalyst",
+   "name": "Chain Spell",
+   "desc": "Orbs bounce to 1 more enemy.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "orb_chain",
+     "v": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "catalyst_field",
+   "provider": "weapon",
+   "weapon": "catalyst",
+   "name": "Wide Circle",
+   "desc": "The charged field is 30% larger.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "field_radius",
+     "v": [
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "id": "catalyst_attune",
+   "provider": "weapon",
+   "weapon": "catalyst",
+   "name": "Deep Attunement",
+   "desc": "Attunement lasts 12 s and its extra hit is 50% stronger.",
+   "category": "Weapon",
+   "element": "",
+   "effects": [
+    {
+     "mod": "attune_bonus",
+     "v": [
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "artifacts": [
+  {
+   "id": "viridescent",
+   "name": "Viridescent Venerer",
+   "desc": "Swirl deals +60% damage; elemental damage +15%.",
+   "category": "Artifact Set",
+   "element": "Anemo",
+   "effects": [
+    {
+     "stat": "reaction_bonus",
+     "op": "add",
+     "v": [
+      0.6
+     ],
+     "pct": true
+    },
+    {
+     "stat": "elemental_bonus",
+     "op": "add",
+     "v": [
+      0.15
+     ],
+     "pct": true
+    }
+   ],
+   "provider": "artifact"
+  },
+  {
+   "id": "gladiator",
+   "name": "Gladiator's Finale",
+   "desc": "ATK +18%. Melee weapons (Sword, Claymore, Polearm): normal attacks +25% damage.",
+   "category": "Artifact Set",
+   "element": "",
+   "effects": [
+    {
+     "stat": "attack",
+     "op": "mult",
+     "v": [
+      0.18
+     ],
+     "pct": true
+    },
+    {
+     "mod": "melee_normal",
+     "v": [
+      25
+     ]
+    }
+   ],
+   "provider": "artifact"
+  },
+  {
+   "id": "noblesse",
+   "name": "Noblesse Oblige",
+   "desc": "Elemental Burst deals +40% damage.",
+   "category": "Artifact Set",
+   "element": "",
+   "effects": [
+    {
+     "mod": "burst_dmg",
+     "v": [
+      40
+     ]
+    }
+   ],
+   "provider": "artifact"
+  },
+  {
+   "id": "emblem",
+   "name": "Emblem of Severed Fate",
+   "desc": "Energy Recharge +30%; Elemental Burst deals +25% damage.",
+   "category": "Artifact Set",
+   "element": "",
+   "effects": [
+    {
+     "stat": "energy_recharge",
+     "op": "add",
+     "v": [
+      0.3
+     ],
+     "pct": true
+    },
+    {
+     "mod": "burst_dmg",
+     "v": [
+      25
+     ]
+    }
+   ],
+   "provider": "artifact"
+  },
+  {
+   "id": "blizzard",
+   "name": "Blizzard Strayer",
+   "desc": "+25% Crit Rate against enemies affected by an element.",
+   "category": "Artifact Set",
+   "element": "Cryo",
+   "effects": [
+    {
+     "mod": "aura_crit",
+     "v": [
+      25
+     ]
+    }
+   ],
+   "provider": "artifact"
+  },
+  {
+   "id": "wanderer",
+   "name": "Wanderer's Troupe",
+   "desc": "Charged attacks deal +35% damage (+20% more with Bow or Catalyst).",
+   "category": "Artifact Set",
+   "element": "",
+   "effects": [
+    {
+     "mod": "charged_dmg",
+     "v": [
+      35
+     ]
+    },
+    {
+     "mod": "ranged_charged",
+     "v": [
+      20
+     ]
+    }
+   ],
+   "provider": "artifact"
+  },
+  {
+   "id": "millelith",
+   "name": "Tenacity of the Millelith",
+   "desc": "Elemental Skill grants a 15 HP shield; while shielded deal +10% damage.",
+   "category": "Artifact Set",
+   "element": "Geo",
+   "effects": [
+    {
+     "mod": "skill_shield",
+     "v": [
+      15
+     ]
+    },
+    {
+     "mod": "shielded_dmg",
+     "v": [
+      10
+     ]
+    }
+   ],
+   "provider": "artifact"
+  },
+  {
+   "id": "berserker",
+   "name": "Berserker",
+   "desc": "Crit Rate +12%; below 50% HP, a further +24%.",
+   "category": "Artifact Set",
+   "element": "",
+   "effects": [
+    {
+     "stat": "crit_rate",
+     "op": "add",
+     "v": [
+      0.12
+     ],
+     "pct": true
+    },
+    {
+     "mod": "low_hp_crit",
+     "v": [
+      24
+     ]
+    }
+   ],
+   "provider": "artifact"
+  },
+  {
+   "id": "crimson_witch",
+   "name": "Crimson Witch of Flames",
+   "desc": "Pyro damage +15%; Overloaded, Burning, Vaporize and Melt +40%.",
+   "category": "Artifact Set",
+   "element": "Pyro",
+   "effects": [
+    {
+     "mod": "pyro_dmg",
+     "v": [
+      15
+     ]
+    },
+    {
+     "mod": "rx_overloaded",
+     "v": [
+      40
+     ]
+    },
+    {
+     "mod": "rx_burning",
+     "v": [
+      40
+     ]
+    },
+    {
+     "mod": "rx_vaporize",
+     "v": [
+      40
+     ]
+    },
+    {
+     "mod": "rx_melt",
+     "v": [
+      40
+     ]
+    }
+   ],
+   "provider": "artifact"
+  },
+  {
+   "id": "thundering_fury",
+   "name": "Thundering Fury",
+   "desc": "Electro damage +15%; Superconduct, Electro-Charged and Hyperbloom +40%.",
+   "category": "Artifact Set",
+   "element": "Electro",
+   "effects": [
+    {
+     "mod": "electro_dmg",
+     "v": [
+      15
+     ]
+    },
+    {
+     "mod": "rx_superconduct",
+     "v": [
+      40
+     ]
+    },
+    {
+     "mod": "rx_electro_charged",
+     "v": [
+      40
+     ]
+    },
+    {
+     "mod": "rx_bloom",
+     "v": [
+      20
+     ]
+    }
+   ],
+   "provider": "artifact"
+  },
+  {
+   "id": "heart_of_depth",
+   "name": "Heart of Depth",
+   "desc": "Hydro damage +15%; Frozen lasts 30% longer.",
+   "category": "Artifact Set",
+   "element": "Hydro",
+   "effects": [
+    {
+     "mod": "hydro_dmg",
+     "v": [
+      15
+     ]
+    },
+    {
+     "mod": "rx_frozen",
+     "v": [
+      30
+     ]
+    }
+   ],
+   "provider": "artifact"
+  },
+  {
+   "id": "deepwood",
+   "name": "Deepwood Memories",
+   "desc": "Dendro damage +15%; Bloom reactions +40%.",
+   "category": "Artifact Set",
+   "element": "Dendro",
+   "effects": [
+    {
+     "mod": "dendro_dmg",
+     "v": [
+      15
+     ]
+    },
+    {
+     "mod": "rx_bloom",
+     "v": [
+      40
+     ]
+    }
+   ],
+   "provider": "artifact"
+  },
+  {
+   "id": "archaic_petra",
+   "name": "Archaic Petra",
+   "desc": "Crystallize shields +60%; shields grant +15% damage.",
+   "category": "Artifact Set",
+   "element": "Geo",
+   "effects": [
+    {
+     "mod": "rx_crystallize",
+     "v": [
+      60
+     ]
+    },
+    {
+     "mod": "shielded_dmg",
+     "v": [
+      15
+     ]
+    }
+   ],
+   "provider": "artifact"
+  }
+ ]
+}

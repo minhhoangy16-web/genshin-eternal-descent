@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/tests/aether_sprite_assets_qa.gd" id="1"]
+
+[node name="AetherSpriteAssetsQA" type="Node"]
+script = ExtResource("1")

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PlayerStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+max_hp = 100.0
+attack = 22.0
+attack_speed = 1.0
+crit_rate = 0.1
+crit_damage = 0.6
+move_speed = 360.0
+elemental_bonus = 0.0
+energy_recharge = 1.0
+dash_cooldown = 0.25
+damage_reduction = 0.0
+skill_cooldown = 4.5
+burst_cost = 60.0
+reaction_bonus = 0.0

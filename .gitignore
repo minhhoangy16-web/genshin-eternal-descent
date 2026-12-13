@@ -1,0 +1,15 @@
+# Godot cache (tự tạo lại khi mở project)
+.godot/
+*.tmp
+export/
+
+# Godot engine exe (tải riêng tại godotengine.org)
+Godot_v4.7.2-stable_win64.exe/
+
+# Thư mục tạm / file sinh tự động
+Claude outputs/
+__pycache__/
+*.blend1
+
+# Model cũ đã thay bằng ComfyUI_00003 / aether_v4_fixed
+assets/characters/aether/ComfyUI_00001.glb

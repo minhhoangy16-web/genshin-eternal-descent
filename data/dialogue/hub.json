@@ -1,0 +1,54 @@
+{
+ "venti": {
+  "talks": [
+   {"id": "venti_intro", "when": {"runs_started_max": 0}, "lines": [
+    "Ehe~ Traveler! Over here, by the fountain!",
+    "While you were away, something strange opened beneath the old ruins outside the city: a domain that keeps rebuilding itself.",
+    "The wind blowing out of it smells of the Abyss. Every time someone breaks through a chamber, the walls simply... put themselves back together.",
+    "I'd go myself, but I'm just a humble bard, you see. Ehe.",
+    "The Domain Gate is on the east side of the plaza. And don't worry: if you fall down there, the wind will carry you back here."]},
+   {"id": "venti_first_fall", "when": {"deaths_min": 1}, "lines": [
+    "Back already? The domain spat you out, didn't it.",
+    "Each time it rebuilds, it remembers a little less of you... but you remember all of it. That's your advantage.",
+    "Bring your Starglitter to the Statue of the Seven. The Archon of Freedom is generous with those who keep trying. Probably."]},
+   {"id": "venti_kenki", "when": {"bosses_min": 1}, "lines": [
+    "So the masked ronin fell! I recognised that blade: an echo of old battles, copied by the domain.",
+    "Something deeper is still stirring down there. But look: the stones answered you on your way out.",
+    "Geo resonance. Try it at the Domain Gate. The earth remembers you now."]},
+   {"id": "venti_veteran", "when": {"runs_started_min": 5}, "lines": [
+    "Five descents! You're becoming a legend. I might even write a song about it... a short one."]}
+  ],
+  "idle": [
+   ["The wind is gentle today. Perfect for a nap... or a descent."],
+   ["Have you tried Swirling a Pyro Slime into a puddle? The steam is lovely. Well, for you."],
+   ["Ehe. Please don't tell Jean I'm here."]
+  ]
+ },
+ "katheryne": {
+  "talks": [
+   {"id": "katheryne_intro", "when": {}, "lines": [
+    "Ad astra abyssosque! Welcome to the Adventurers' Guild, Traveler.",
+    "The Guild has registered the anomalous domain as an official commission. I'll keep your records here: every descent, every victory, every fall."]}
+  ],
+  "idle": [["Ad astra abyssosque, Traveler. Your records are up to date."]]
+ },
+ "lisa": {
+  "talks": [
+   {"id": "lisa_intro", "when": {}, "lines": [
+    "Oh my, a visitor to my little reading corner? How cute.",
+    "I've been studying the energy that leaks out of that domain. With enough Starglitter I can translate what it hides: new allies, old artifacts... even elements.",
+    "Knowledge isn't free, darling. But I'll give you a fair price."]},
+   {"id": "lisa_geo", "when": {"unlock": "element_geo"}, "lines": [
+    "I felt that, you know: the earth humming when you came back. Geo resonance suits you, cutie."]}
+  ],
+  "idle": [["Take your time. The archives aren't going anywhere."], ["Do keep the noise down... unless it's thunder."]]
+ },
+ "amber": {
+  "talks": [
+   {"id": "amber_intro", "when": {}, "lines": [
+    "Outrider Amber, reporting! You're the one going into that domain, right?",
+    "Want to warm up first? The training grounds are right here: three waves, no pressure, no Starglitter!"]}
+  ],
+  "idle": [["Baron Bunny is ready when you are!"], ["Practice makes perfect! Well... practice makes better."]]
+ }
+}

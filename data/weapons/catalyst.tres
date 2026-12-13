@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapons/weapon_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://scripts/combat/weapons/catalyst_behavior.gd" id="2_behavior"]
+
+[resource]
+script = ExtResource("1_data")
+weapon_id = "catalyst"
+weapon_name = "Catalyst"
+weapon_type = 4
+type_label = "Catalyst · Elemental weapon"
+description = "A Mondstadt grimoire that channels the Traveler's element. Weak in a brawl, unmatched at elemental reactions."
+normal_attack_desc = "A 4-step chant of elemental orbs toward the cursor that gently home in on enemies: single, single, twin orbs, then a large orb that bursts on impact. Every hit carries the Traveler's element."
+charged_attack_desc = "Hold to grow an elemental field at the cursor (up to 520 px away); release to detonate it — area damage that pulls enemies toward the centre."
+special_desc = "+20% elemental damage, weak physical presence. Attunement: when an orb Swirls Pyro/Hydro/Electro/Cryo, your next orbs and fields add a hit of that element for 6 s."
+base_damage = 1.0
+attack_speed = 1.0
+attack_range = 1.0
+crit_rate_bonus = 0.0
+shield_damage_mult = 1.0
+elemental_damage_bonus = 0.2
+super_armor = false
+charge_time = 0.3
+rating_damage = 2
+rating_speed = 3
+rating_range = 4
+combo = [{"orbs": 1, "mult": 0.55, "speed": 900.0, "radius": 14.0, "homing": 6.0, "time": 0.3, "hit_at": 0.08, "chain": 0.55, "move": 0.6, "sound": "none"}, {"orbs": 1, "mult": 0.6, "speed": 900.0, "radius": 14.0, "homing": 6.0, "time": 0.3, "hit_at": 0.08, "chain": 0.55, "move": 0.6, "sound": "none"}, {"orbs": 2, "spread": 0.3, "mult": 0.45, "speed": 900.0, "radius": 13.0, "homing": 6.0, "time": 0.36, "hit_at": 0.09, "chain": 0.55, "move": 0.55, "sound": "none"}, {"orbs": 1, "mult": 1.1, "speed": 760.0, "radius": 24.0, "homing": 4.0, "explode_radius": 85.0, "explode_mult": 0.6, "time": 0.46, "hit_at": 0.14, "move": 0.5, "sound": "none"}]
+charged = {"mode": "release", "time": 0.45, "delay": 0.22, "mult": 2.2, "min_radius": 90.0, "max_radius": 140.0, "grow_time": 0.8, "max_range": 520.0, "test_range": 300.0, "sound": "none"}
+behavior = ExtResource("2_behavior")
+art = "catalyst"
+accent_color = Color(0.45, 0.85, 1, 1)
+implemented = true
+unlocked_by_default = false
+unlock_requirement = "Trigger 15 Swirl reactions — an elemental trial (progress is saved; Lisa's story event can replace this later)."

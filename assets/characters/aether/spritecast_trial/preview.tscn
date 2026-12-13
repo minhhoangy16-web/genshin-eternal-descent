@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/aether/spritecast_trial/godot/AetherRun.tscn" id="1"]
+
+[node name="Preview" type="Node2D"]
+
+[node name="AetherRun" parent="." instance=ExtResource("1")]
+position = Vector2(320, 300)

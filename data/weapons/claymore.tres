@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapons/weapon_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://scripts/combat/weapons/claymore_behavior.gd" id="2_behavior"]
+
+[resource]
+script = ExtResource("1_data")
+weapon_id = "claymore"
+weapon_name = "Claymore"
+weapon_type = 1
+type_label = "Claymore · Heavy weapon"
+description = "A massive Mondstadt greatsword. Every swing is slow, wide and devastating — commit to each blow."
+normal_attack_desc = "A 4-hit combo of heavy swings: two wide sweeps, an overhead slam that crushes the ground in front, and a full spinning sweep."
+charged_attack_desc = "Hold to spin the claymore, hitting everything around you while you slowly walk. Release for a slam that bursts into an elemental shockwave."
+special_desc = "Super armor while attacking (hits won't interrupt you). Huge stagger interrupts enemy attacks. 1.75x damage to shields. Slower recovery."
+base_damage = 1.0
+attack_speed = 1.0
+attack_range = 1.0
+crit_rate_bonus = 0.0
+shield_damage_mult = 1.75
+super_armor = true
+charge_time = 0.35
+rating_damage = 5
+rating_speed = 1
+rating_range = 4
+combo = [{"shape": "arc", "mult": 1.7, "range": 150.0, "arc": 2.9, "time": 0.56, "hit_at": 0.22, "chain": 0.62, "lunge": 120.0, "move": 0.1, "kb": 380.0, "from": -1.9, "to": 1.4, "stagger": 1.0, "shake": 0.25, "hitstop": 0.07, "trail": "arc", "sound": "swing_heavy", "hit_sound": "hit_heavy"}, {"shape": "arc", "mult": 1.8, "range": 150.0, "arc": 2.9, "time": 0.56, "hit_at": 0.22, "chain": 0.62, "lunge": 120.0, "move": 0.1, "kb": 380.0, "from": 1.4, "to": -1.9, "stagger": 1.0, "shake": 0.25, "hitstop": 0.07, "trail": "arc", "sound": "swing_heavy", "hit_sound": "hit_heavy"}, {"shape": "point", "mult": 2.4, "range": 95.0, "offset": 95.0, "time": 0.66, "hit_at": 0.28, "chain": 0.62, "lunge": 90.0, "move": 0.05, "kb": 460.0, "from": -2.4, "to": 0.2, "stagger": 1.4, "shake": 0.38, "hitstop": 0.09, "trail": "slam", "sound": "swing_heavy", "hit_sound": "hit_heavy"}, {"shape": "circle", "mult": 2.8, "range": 160.0, "time": 0.78, "hit_at": 0.3, "lunge": 60.0, "move": 0.05, "kb": 520.0, "from": -3.1, "to": 3.1, "stagger": 1.5, "shake": 0.4, "hitstop": 0.1, "trail": "arc", "sound": "swing_heavy", "hit_sound": "hit_heavy", "element": true}]
+charged = {"mode": "spin", "tick": 0.28, "mult": 0.75, "radius": 135.0, "slow": 0.45, "max_time": 2.4, "finisher_mult": 2.2, "finisher_radius": 175.0, "sound": "swing_heavy"}
+behavior = ExtResource("2_behavior")
+art = "claymore"
+accent_color = Color(0.85, 0.6, 0.38, 1)
+implemented = true
+unlocked_by_default = false
+unlock_requirement = "Clear 5 chambers in descents (progress is saved across runs)."

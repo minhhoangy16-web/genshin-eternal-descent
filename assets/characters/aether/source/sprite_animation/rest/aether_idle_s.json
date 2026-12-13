@@ -1,0 +1,26 @@
+{
+  "anim": "idle",
+  "dir": "s",
+  "fps": 8,
+  "loop": true,
+  "frame_size": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    236
+  ],
+  "note": "Model Sheet v4 preview: one static frame per direction (not the final idle animation). Hand position estimated by eye.",
+  "frames": [
+    {
+      "hand": [
+        165,
+        142
+      ],
+      "grip_angle": 100,
+      "weapon_behind": false,
+      "impact": false
+    }
+  ]
+}
